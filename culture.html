@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文化习俗 · 灵感存档</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="visual.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="polish.css">
+  <script>try{document.documentElement.dataset.sidebar=localStorage.getItem('persona-sidebar')||'collapsed'}catch{document.documentElement.dataset.sidebar='collapsed'}</script>
+  <script src="sidebar.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" id="navigationRail">
+      <div class="rail-header"><div class="brand"><span class="brand-mark">◇</span><span class="brand-text">西语短剧<br>情报库</span></div><button class="rail-toggle" id="railToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航" title="展开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 14h4"/></svg></button><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rail-menu"><div class="rail-label">内容导航</div><nav class="nav" id="siteNav" aria-label="内容导航">
+        <a href="overview.html" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="index.html" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span></a><a href="culture.html" class="active" aria-current="page" aria-label="文化习俗" title="文化习俗"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="nav-text">文化习俗</span><span class="nav-dot" aria-hidden="true">●</span></a><a href="block.html" aria-label="街区" title="街区"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12M15 21V12l6-3v12M3 21h18"/><path d="M7 13h2M7 17h2M18 14h.01M18 18h.01"/></svg></span><span class="nav-text">街区</span></a>      </nav></div>
+      <div class="rail-note">选角资料室<br>视觉改版草图 · 仅供内部审阅</div>
+    </aside>
+    <button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-label="关闭导航"></button>
+    <main id="top">
+      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><a href="overview.html" class="crumb-link">总览</a><span class="crumb-separator">/</span><b>文化习俗</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
+      <div class="content">
+        <h1>文化习俗<span class="title-mark">.</span></h1>
+        <p class="lead">按节庆、礼仪、花纹、服饰与地域传统，归档可用于场景与设定的文化参考素材。</p>
+        <div class="layout">
+          <details class="filters" id="filtersPanel">
+            <summary><span class="filter-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span class="filter-trigger-label">筛选标签</span><span class="summary-note" id="filterSummary">展开选择</span><span class="compact-filter-count" id="compactFilterCount" hidden></span></summary>
+            <div class="filter-body">
+              <div class="selected-tray" aria-label="已选标签"><div class="selected-tray-title">已选标签 <span id="selectedTrayCount">0</span></div><div class="selected-tags" id="tokens" aria-live="polite"></div></div>
+              <div id="filterGroups" tabindex="0" role="region" aria-label="标签分类，可上下滚动"></div>
+              <div class="filter-tools"><button class="text-btn" id="reset" type="button">清空标签</button></div>
+            </div>
+          </details>
+          <div class="gallery-pane">
+            <details class="results" id="resultsPanel">
+              <summary class="gallery-heading"><span class="gallery-heading-main"><span class="gallery-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg></span><span class="gallery-heading-title">素材库</span><span class="gallery-total" id="resultSummary" hidden><span id="count">—</span><span>张</span></span><span class="gallery-idle" id="galleryIdle">待筛选</span></span><span class="gallery-toggle"><span id="galleryToggleLabel">展开图库</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/><path class="gallery-toggle-plus" d="M8 3v10"/></svg></span></summary>
+              <div class="results-body" aria-live="polite">
+                <div class="results-head"><p>点击图片，查看完整素材档案</p></div>
+                <div class="grid" id="grid"></div>
+                <div class="more-wrap"><button class="more-btn" id="moreBtn" type="button" hidden>加载更多</button></div>
+                <div class="footer-note">每批最多显示 15 张。演示素材仅用于检验版式与筛选体验。</div>
+              </div>
+            </details>
+            <div class="gallery-placeholder" aria-labelledby="cultureStartTitle">
+              <div class="casting-start">
+                <div class="casting-welcome-face" aria-hidden="true">٩(ˊᗜˋ*)و</div>
+                <h2 id="cultureStartTitle">欢迎光临麦当当～<br>开始浏览习俗吧</h2>
+                <button type="button" class="casting-start-button" id="startCasting" aria-controls="filtersPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>选择文化标签</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="prototype-note"><summary>关于这版演示素材</summary><p>当前为离线示意纹样，素材与标签均为演示数据；二级地区分类待人工核对。此页只用于确认视觉与交互方向，不替换正式图库。</p></details>
+      </div>
+    </main>
+  </div>
+  <dialog id="detailDialog"><div class="detail"><div class="detail-visual" id="detailVisual"></div><div class="detail-text"><div class="detail-top"><span class="eyebrow">CULTURE REFERENCE · 演示</span><button type="button" class="close" id="closeDialog" aria-label="关闭">×</button></div><h2 id="detailTitle"></h2><p id="detailDesc"></p><h4>完整标签</h4><div class="tags" id="detailTags"></div><h4>创作使用提示</h4><p id="detailUsage"></p><div class="detail-source">来源：演示数据 · 接入后显示飞书原始记录、审核人与更新时间</div></div></div></dialog>
+
+  <dialog class="ingest-dialog" id="ingestDialog" aria-labelledby="ingestTitle">
+    <form method="dialog" class="ingest-head">
+      <div><div class="ingest-eyebrow">CULTURE INTAKE</div><h2 id="ingestTitle">图片入库</h2></div>
+      <button type="button" class="ingest-close" id="ingestClose" aria-label="关闭入库窗口">×</button>
+    </form>
+    <div class="ingest-body">
+      <p class="ingest-tip">选择图片后逐张打标签，保存即加入素材库并参与筛选。图片仅保存在本机浏览器，不会上传服务器。</p>
+      <div class="ingest-drop" id="ingestDrop" tabindex="0" role="button" aria-label="选择或拖入图片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+        <span>点击选择图片，或把图片拖到这里</span>
+        <small>支持 JPG / PNG / WebP，可多选</small>
+        <input type="file" id="ingestFile" accept="image/*" multiple hidden>
+      </div>
+      <div class="ingest-list" id="ingestList"></div>
+      <p class="ingest-empty" id="ingestEmpty">还没有待入库的图片。</p>
+    </div>
+    <div class="ingest-foot">
+      <span class="ingest-status" id="ingestStatus" role="status"></span>
+      <button type="button" class="ingest-clear" id="ingestClear">清空暂存</button>
+      <button type="button" class="ingest-save" id="ingestSave">保存到图库</button>
+    </div>
+  </dialog>
+  <script>
+    const regionTree = {
+      "欧洲": ["泛欧洲","西班牙"],
+      "拉丁美洲": ["泛拉美","墨西哥"]
+    };
+    const groups = [
+      {key:"type",name:"类型",values:["节庆","礼仪","花纹","服饰","饮食"]},
+      {key:"region",name:"地区",values:Object.entries(regionTree).flatMap(([parent,children])=>[parent,...children])}
+    ];
+    const people = [
+      {id:1,title:"番茄大战的红色狂欢",type:"节庆",region:["西班牙"],tone:"#b04a3f",accent:"#e0a458",bg:"#f1e3d6",desc:"街头番茄投掷的混乱与喜悦，适合热闹群像与冲突喜剧场景。",usage:"配色可沿用番茄红与泥金；节日细节按具体城镇校准。"},
+      {id:2,title:"法雅节的火与光",type:"节庆",region:["西班牙"],tone:"#8a4b57",accent:"#d9a441",bg:"#efe4dd",desc:"燃烧雕像与彻夜烟火，适合转折、告别与狂欢并置的桥段。",usage:"火光是核心氛围，建议用暖色与高对比呈现。"},
+      {id:3,title:"亡灵节的万寿菊",type:"节庆",region:["墨西哥"],tone:"#b5592f",accent:"#e2b23c",bg:"#f2e5d2",desc:"万寿菊铺路与骷髅妆容，适合家族情感与生死主题的场景。",usage:"橙色花径与烛光是关键视觉，避免脸谱化的符号堆砌。"},
+      {id:4,title:"奔牛节的城市节奏",type:"节庆",region:["西班牙"],tone:"#9c3b34",accent:"#dba13c",bg:"#f0e1d7",desc:"奔跑的人群与狭窄街道，适合追逐、误会与群像调度。",usage:"强调运动的动线与拥挤感，安全与伦理细节另行查证。"},
+      {id:5,title:"贴面礼的亲疏距离",type:"礼仪",region:["西班牙","泛欧洲"],tone:"#2c5069",accent:"#c2a06a",bg:"#e6ebe6",desc:"见面与告别时的贴面问候，可直接用于关系远近的镜头语言。",usage:"次数与左右顺序按地区不同，使用前核对具体习惯。"},
+      {id:6,title:"餐桌上的敬酒次序",type:"礼仪",region:["泛欧洲"],tone:"#35576b",accent:"#b99a63",bg:"#e8ebe4",desc:"正式场合的敬酒与座次，适合家族聚会与商务对峙场景。",usage:"礼仪细节需按人物阶层与场合重做，勿一概而论。"},
+      {id:7,title:"摩尔式几何瓷砖",type:"花纹",region:["西班牙"],tone:"#2c6161",accent:"#c6a25f",bg:"#e8e5d8",desc:"八角星与对称铺贴，适合背景纹样、转场与美术风格定调。",usage:"可作为装饰母题；宗教性纹样使用前确认语境。"},
+      {id:8,title:"塔尔韦拉彩绘纹样",type:"花纹",region:["墨西哥"],tone:"#2f6272",accent:"#d3a24b",bg:"#eee6d6",desc:"手绘瓷砖的浓烈配色，适合生活场景与地域气质的视觉铺垫。",usage:"注意纹样版权与产地差异，作示意参考即可。"},
+      {id:9,title:"弗拉门戈舞裙",type:"服饰",region:["西班牙"],tone:"#7d3b52",accent:"#d99a54",bg:"#f0e2da",desc:"收腰与多层裙摆的轮廓，适合舞台、情绪爆发与女性群像。",usage:"造型可作方向参考，避免把单一服饰当作地区标准。"},
+      {id:10,title:"宽檐帽与披肩",type:"服饰",region:["墨西哥","泛拉美"],tone:"#6b5a35",accent:"#c79a52",bg:"#efe7d6",desc:"宽檐帽、披肩与刺绣，适合乡村、节庆与身份标识场景。",usage:"按具体地区与阶层调整形制，避免符号混搭。"},
+      {id:11,title:"海鲜饭的社交场合",type:"饮食",region:["西班牙"],tone:"#a8662c",accent:"#d8a63f",bg:"#f1e6d3",desc:"围锅分食的餐桌氛围，适合家庭关系与朋友聚会桥段。",usage:"食材与器具按季节和地区校准，呈现真实的用餐节奏。"},
+      {id:12,title:"玉米饼与街头风味",type:"饮食",region:["墨西哥","泛拉美"],tone:"#977436",accent:"#d0a24b",bg:"#f0e8d5",desc:"现做玉米饼与街头食摊，适合生活化配角与烟火气场景。",usage:"可作日常氛围参考，不据此推断人物性格或职业。"}
+    ];
+    const chosen = Object.fromEntries(groups.map(g=>[g.key,new Set()]));
+    const openBranches = new Set();
+    const openGroups = new Set();
+    let lastSelection = null;
+    let applied = false;
+    const PAGE_SIZE = 15;
+    let visibleLimit = PAGE_SIZE;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function motif(p) {
+      if(p.img) return '<img class="ingested-photo" src="'+p.img+'" alt="'+esc(p.title)+'">';
+      const c=p.tone||"#2c5069", a=p.accent||"#c2a06a", bg=p.bg||"#e9e4d9";
+      let art="";
+      if(p.type==="节庆"){
+        art='<path d="M40 92 H260" stroke="'+a+'" stroke-width="4"/><path d="M52 92 L84 92 L68 136Z" fill="'+c+'"/><path d="M118 92 L150 92 L134 136Z" fill="'+a+'"/><path d="M184 92 L216 92 L200 136Z" fill="'+c+'"/><path d="M150 158 l11 27 29 4 -21 20 5 29 -24 -14 -24 14 5 -29 -21 -20 29 -4Z" fill="'+a+'"/>';
+      } else if(p.type==="礼仪"){
+        art='<path d="M150 214 C86 170 94 116 128 118 C143 119 150 136 150 136 C150 136 157 119 172 118 C206 116 214 170 150 214Z" fill="'+c+'"/><circle cx="150" cy="152" r="9" fill="'+a+'"/>';
+      } else if(p.type==="花纹"){
+        art='<g fill="none" stroke="'+c+'" stroke-width="4"><rect x="84" y="84" width="132" height="132" transform="rotate(45 150 150)"/><rect x="84" y="84" width="132" height="132"/><circle cx="150" cy="150" r="30"/></g><path d="M150 106 L163 137 L194 150 L163 163 L150 194 L137 163 L106 150 L137 137Z" fill="'+a+'"/>';
+      } else if(p.type==="服饰"){
+        art='<path d="M120 98 L180 98 L172 132 L212 226 Q150 246 88 226 L128 132Z" fill="'+c+'"/><path d="M128 132 Q150 152 172 132" fill="none" stroke="'+a+'" stroke-width="4"/><circle cx="150" cy="110" r="6" fill="'+a+'"/>';
+      } else {
+        art='<circle cx="150" cy="158" r="74" fill="none" stroke="'+c+'" stroke-width="6"/><circle cx="150" cy="158" r="50" fill="'+a+'" opacity=".55"/><path d="M110 158 Q150 118 190 158" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M136 70 q7 14 0 28 M158 70 q7 14 0 28" fill="none" stroke="'+a+'" stroke-width="4" stroke-linecap="round"/>';
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(p.type)+'纹样示意"><rect width="300" height="300" fill="'+bg+'"/><circle cx="240" cy="58" r="68" fill="#ffffff" opacity=".16"/><circle cx="52" cy="246" r="50" fill="'+c+'" opacity=".08"/>'+art+'</svg>';
+    }
+    function regionTags(p) {
+      return [...new Set(p.region.flatMap(tag=>{
+        const parent=Object.entries(regionTree).find(([,children])=>children.includes(tag))?.[0];
+        return parent?[parent,tag]:[tag];
+      }))];
+    }
+    function allTags(p) {return [p.type,...regionTags(p)].filter(Boolean)}
+    function selected(g,v) {return chosen[g].has(v)}
+    function invalidateResults() {visibleLimit=PAGE_SIZE}
+    function hideIfNoCriteria() {
+      if(groups.some(g=>chosen[g.key].size)) return;
+      applied=false;
+      $("resultsPanel").open=false;
+    }
+    function motionAllowed() {
+      return !!Element.prototype.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    function syncDisclosure(content,expanded,details=null) {
+      if(content._fold) {
+        if(content._expanded!==expanded) animateFold(content,expanded,details);
+        return;
+      }
+      content.hidden=!expanded;
+      content.inert=!expanded;
+      if(details) details.open=expanded;
+    }
+    function animateFold(content,expanded,details=null) {
+      const rect=content.getBoundingClientRect(),current=getComputedStyle(content);
+      const start=rect.height,startOpacity=current.opacity,startTop=current.marginTop,startBottom=current.marginBottom,startPaddingTop=current.paddingTop,startPaddingBottom=current.paddingBottom;
+      if(content._fold) {content._fold.onfinish=null;content._fold.cancel()}
+      if(details) details.open=true;
+      content.hidden=false;
+      content.inert=!expanded;
+      content._expanded=expanded;
+      const finish=()=>{content.hidden=!expanded;if(details) details.open=expanded;content.style.removeProperty("overflow");content._fold=null};
+      if(!motionAllowed()) {finish();return}
+      const natural=content.getBoundingClientRect().height,style=getComputedStyle(content);
+      content.style.overflow="hidden";
+      const animation=content.animate([
+        {height:start+"px",opacity:start?startOpacity:0,marginTop:start?startTop:"0px",marginBottom:start?startBottom:"0px",paddingTop:start?startPaddingTop:"0px",paddingBottom:start?startPaddingBottom:"0px"},
+        {height:(expanded?natural:0)+"px",opacity:expanded?1:0,marginTop:expanded?style.marginTop:"0px",marginBottom:expanded?style.marginBottom:"0px",paddingTop:expanded?style.paddingTop:"0px",paddingBottom:expanded?style.paddingBottom:"0px"}
+      ],{duration:expanded?280:220,easing:"cubic-bezier(.25,.8,.25,1)"});
+      content._fold=animation;
+      animation.onfinish=finish;
+    }
+    function toggle(g,v) {
+      const adding=!selected(g,v);
+      const tree=g==="region"?regionTree:null;
+      const shouldExpand=!!tree?.[v]&&!openBranches.has(g+":"+v);
+      if(!adding) chosen[g].delete(v);
+      else {
+        if(tree) {
+          if(tree[v]) tree[v].forEach(child=>chosen[g].delete(child));
+          else Object.entries(tree).forEach(([parent,children])=>{if(children.includes(v)) chosen[g].delete(parent)});
+        }
+        chosen[g].add(v);
+      }
+      if(adding) {applied=true;$("resultsPanel").open=true}
+      hideIfNoCriteria();invalidateResults();render();
+      if(shouldExpand) {
+        openBranches.add(g+":"+v);
+        const button=[...$("filterGroups").querySelectorAll(".branch-toggle")]
+          .find(el=>el.dataset.group===g&&el.dataset.branch===v);
+        if(button) {
+          button.setAttribute("aria-expanded","true");
+          button.setAttribute("aria-label","收起"+v+"二级标签");
+          button.querySelector(".branch-action").textContent="收起";
+          animateFold(button.closest(".vibe-branch").querySelector(".vibe-children"),true);
+        }
+      }
+    }
+    function filterButton(g,v,isParent=false,selectedChildren=0) {
+      const active=selected(g.key,v);
+      const inherited=isParent&&selectedChildren>0&&!active;
+      return '<button class="option'+(isParent?' parent-option':'')+(active?' selected':'')+(inherited?' has-selected-child':'')+'" type="button" data-group="'+g.key+'" data-value="'+v+'" aria-pressed="'+active+'"'+(inherited?' aria-label="'+v+'，包含'+selectedChildren+'个已选子标签"':'')+'>'+esc(v)+'<span class="option-check" aria-hidden="true">'+(inherited?'−':'✓')+'</span></button>';
+    }
+    function renderFilters() {
+      const scrollArea=$("filterGroups"),scrollPosition=scrollArea.scrollTop;
+      if(!scrollArea.children.length) {
+      scrollArea.innerHTML=groups.map(g=>{
+        const tree=g.key==="region"?regionTree:null;
+        const options=tree?'<div class="vibe-branches">'+Object.entries(tree).map(([parent,children])=>{
+          const expanded=openBranches.has(g.key+":"+parent);
+          const count=children.filter(v=>selected(g.key,v)).length;
+          return '<div class="vibe-branch'+(count?' has-selection':'')+'"><div class="branch-row">'+filterButton(g,parent,true,count)+'<button class="branch-toggle" type="button" data-group="'+g.key+'" data-branch="'+parent+'" aria-label="'+(expanded?'收起':'展开')+parent+'二级标签" aria-expanded="'+expanded+'"><span class="branch-action">'+(expanded?'收起':'展开')+'</span></button></div><div class="vibe-children"'+(expanded?'':' hidden')+'>'+children.map(v=>filterButton(g,v)).join("")+'</div></div>';
+        }).join("")+'</div>':'<div class="options">'+g.values.map(v=>filterButton(g,v)).join("")+'</div>';
+        const selectedCount=chosen[g.key].size;
+        return '<details class="filter-group'+(selectedCount?' has-selection':'')+'" data-filter-group="'+g.key+'"'+(openGroups.has(g.key)?' open':'')+'><summary class="filter-name"><span>'+g.name+'</span>'+'<span class="filter-count">已选 '+selectedCount+'</span>'+'</summary><div class="filter-options">'+options+'</div></details>';
+      }).join("");
+
+      document.querySelectorAll(".filter-group").forEach(el=>el.querySelector("summary").addEventListener("click",e=>{
+        e.preventDefault();
+        const expanded=!openGroups.has(el.dataset.filterGroup);
+        expanded?openGroups.add(el.dataset.filterGroup):openGroups.delete(el.dataset.filterGroup);
+        animateFold(el.querySelector(".filter-options"),expanded,el);
+      }));
+      document.querySelectorAll(".option").forEach(el=>el.onclick=()=>toggle(el.dataset.group,el.dataset.value));
+      document.querySelectorAll(".branch-toggle").forEach(el=>el.onclick=()=>{
+        const key=el.dataset.group+":"+el.dataset.branch;
+        const expanded=!openBranches.has(key);
+        expanded?openBranches.add(key):openBranches.delete(key);
+        el.setAttribute("aria-expanded",String(expanded));
+        el.setAttribute("aria-label",(expanded?"收起":"展开")+el.dataset.branch+"二级标签");
+        el.querySelector(".branch-action").textContent=expanded?"收起":"展开";
+        animateFold(el.closest(".vibe-branch").querySelector(".vibe-children"),expanded);
+      });
+      }
+      // Keep controls mounted so focus, scroll and color transitions survive selection.
+      scrollArea.querySelectorAll(".filter-group").forEach(el=>{
+        const key=el.dataset.filterGroup,count=chosen[key].size;
+        el.classList.toggle("has-selection",count>0);
+        el.querySelector(".filter-count").textContent="已选 "+count;
+        el.querySelector(".filter-count").setAttribute("aria-hidden",String(!count));
+        syncDisclosure(el.querySelector(".filter-options"),openGroups.has(key),el);
+      });
+      scrollArea.querySelectorAll(".option").forEach(el=>{
+        const key=el.dataset.group,value=el.dataset.value,active=selected(key,value);
+        const tree=key==="region"?regionTree:null;
+        const count=el.classList.contains("parent-option")?(tree?.[value]||[]).filter(v=>selected(key,v)).length:0;
+        const inherited=count>0&&!active;
+        el.classList.toggle("selected",active);
+        el.classList.toggle("has-selected-child",inherited);
+        el.setAttribute("aria-pressed",String(active));
+        if(inherited) el.setAttribute("aria-label",value+"，包含"+count+"个已选子标签");
+        else el.removeAttribute("aria-label");
+        const mark=el.querySelector(".option-check"),symbol=inherited?"−":"✓";
+        if(mark.textContent!==symbol) mark.textContent=symbol;
+      });
+      scrollArea.querySelectorAll(".branch-toggle").forEach(el=>{
+        const key=el.dataset.group,value=el.dataset.branch,expanded=openBranches.has(key+":"+value);
+        el.setAttribute("aria-expanded",String(expanded));
+        el.setAttribute("aria-label",(expanded?"收起":"展开")+value+"二级标签");
+        el.querySelector(".branch-action").textContent=expanded?"收起":"展开";
+        const branch=el.closest(".vibe-branch"),tree=regionTree;
+        branch.classList.toggle("has-selection",tree[value].some(v=>selected(key,v)));
+        syncDisclosure(branch.querySelector(".vibe-children"),expanded);
+      });
+      const saved=groups.flatMap(g=>[...chosen[g.key]].map(v=>'<button class="token" type="button" data-group="'+g.key+'" data-value="'+v+'" aria-label="移除'+g.name+'标签：'+v+'" title="移除标签">'+v+' ×</button>'));
+      $("tokens").innerHTML=saved.length?saved.join(""):'<span class="selected-empty">选中的标签会保存在这里</span>';
+      $("selectedTrayCount").textContent=saved.length;
+      scrollArea.scrollTop=scrollPosition;
+      document.querySelectorAll(".token").forEach(el=>el.onclick=()=>toggle(el.dataset.group,el.dataset.value));
+    }
+    function valueMatches(p,key,v) {
+      if(key==="region") return p.region.some(tag=>tag===v||(regionTree[v]||[]).includes(tag));
+      if(key==="type") return p.type===v;
+      return false;
+    }
+    function matchingTags(p) {
+      return groups.flatMap(g=>[...chosen[g.key]].filter(v=>valueMatches(p,g.key,v)));
+    }
+    function matches(p) {
+      return groups.every(g=>chosen[g.key].size===0 || [...chosen[g.key]].some(v=>valueMatches(p,g.key,v)));
+    }
+    function layoutMasonry() {
+      const grid=$("grid"), cards=[...grid.querySelectorAll(".card")];
+      if(!cards.length) return;
+      const narrow=window.matchMedia("(max-width:560px)").matches;
+      const gap=narrow?10:18, minWidth=narrow?150:210;
+      const count=Math.max(1,Math.floor((grid.clientWidth+gap)/(minWidth+gap)));
+      if(grid.querySelectorAll(":scope > .masonry-column").length===count) return;
+      const columns=Array.from({length:count},()=>{const col=document.createElement("div");col.className="masonry-column";return col});
+      grid.replaceChildren(...columns);
+      cards.forEach(card=>{
+        columns.reduce((shortest,col)=>col.offsetHeight<shortest.offsetHeight?col:shortest).append(card);
+      });
+    }
+    function renderGrid() {
+      if(!applied) {$("grid").innerHTML="";$("count").textContent="—";$("moreBtn").hidden=true;return}
+      const found=people.filter(matches);
+      $("count").textContent=found.length;
+      $("grid").innerHTML=found.length?found.slice(0,visibleLimit).map(p=>'<button type="button" class="card" data-id="'+p.id+'"><div class="visual demo-visual">'+motif(p)+'</div><div class="card-body"><h3>'+p.title+'</h3><div class="tags">'+matchingTags(p).map(t=>'<span class="tag">'+t+'</span>').join("")+'</div></div></button>').join(""):'<div class="empty"><h3>暂时没有完全匹配的习俗素材</h3><p>试着移除一个标签，或换一个地区分类。</p><button class="text-btn" id="emptyReset" type="button">清空筛选</button></div>';
+      layoutMasonry();
+      $("moreBtn").hidden=found.length<=visibleLimit;
+      $("moreBtn").textContent="再加载 "+Math.min(PAGE_SIZE,found.length-visibleLimit)+" 张";
+      document.querySelectorAll(".card").forEach(el=>el.onclick=()=>openDetail(people.find(p=>p.id===Number(el.dataset.id))));
+      if($("emptyReset")) $("emptyReset").onclick=reset;
+    }
+    function render() {
+      renderFilters();renderGrid();
+      const n=groups.reduce((sum,g)=>sum+chosen[g.key].size,0);
+      $("filterSummary").textContent=n?"已选 "+n+" 个":"展开选择";
+      $("compactFilterCount").textContent=n;
+      $("compactFilterCount").hidden=!n;
+      $("resultSummary").hidden=!applied;
+      $("galleryIdle").hidden=applied;
+      $("galleryToggleLabel").textContent=$("resultsPanel").open?"收起图库":"展开图库";
+    }
+    function reset() {groups.forEach(g=>chosen[g.key].clear());openBranches.clear();openGroups.clear();lastSelection=null;applied=false;$("resultsPanel").open=false;invalidateResults();render()}
+    function openDetail(p) {$("detailVisual").innerHTML=motif(p);$("detailTitle").textContent=p.title;$("detailDesc").textContent=p.desc;$("detailUsage").textContent=p.usage;$("detailTags").innerHTML=allTags(p).map(t=>'<span class="tag">'+esc(t)+'</span>').join("");$("detailDialog").showModal()}
+    $("resultsPanel").addEventListener("toggle",()=>{
+      if($("resultsPanel").open){
+        const first=!applied;
+        applied=true;
+        invalidateResults();
+        if(first) render(); else renderGrid();
+      }
+      $("galleryToggleLabel").textContent=$("resultsPanel").open?"收起图库":"展开图库";
+    });
+    $("moreBtn").onclick=()=>{visibleLimit+=PAGE_SIZE;renderGrid()};
+    $("filtersPanel").addEventListener("toggle",()=>{
+      const isOpen=$("filtersPanel").open;
+      document.querySelector(".layout").classList.toggle("filters-open",isOpen);
+      if(!groups.some(g=>chosen[g.key].size)) $("filterSummary").textContent=isOpen?"选择条件":"展开选择";
+    });
+    if("ResizeObserver" in window) new ResizeObserver(layoutMasonry).observe($("grid"));
+    else window.addEventListener("resize",layoutMasonry);
+    $("reset").onclick=reset;
+    function flashFilters(){
+      const panel=$("filtersPanel");
+      if(panel._flash){try{panel._flash.cancel()}catch{}}
+      if(panel._flashTimer) clearTimeout(panel._flashTimer);
+      panel.style.outline="";panel.style.outlineOffset="";panel.style.boxShadow="";
+      const baseShadow=getComputedStyle(panel).boxShadow;
+      const glow="0 0 0 6px rgba(194,160,106,.3), 0 18px 44px rgba(36,50,74,.18)";
+      if(motionAllowed()){
+        panel._flash=panel.animate([
+          {outline:"0px solid rgba(194,160,106,0)",outlineOffset:"2px",boxShadow:baseShadow},
+          {outline:"3px solid rgba(194,160,106,.92)",outlineOffset:"3px",boxShadow:glow,offset:.4},
+          {outline:"0px solid rgba(194,160,106,0)",outlineOffset:"2px",boxShadow:baseShadow}
+        ],{duration:680,easing:"ease-out"});
+      } else {
+        panel.style.outline="3px solid rgba(194,160,106,.92)";
+        panel.style.outlineOffset="3px";
+        panel.style.boxShadow=glow;
+        panel._flashTimer=setTimeout(()=>{panel.style.outline="";panel.style.outlineOffset="";panel.style.boxShadow=""},380);
+      }
+    }
+    $("startCasting").onclick=()=>{
+      const wasOpen=$("filtersPanel").open;
+      $("filtersPanel").open=true;
+      document.querySelector(".layout").classList.add("filters-open");
+      requestAnimationFrame(()=>{
+        $("filtersPanel").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+        $("filterGroups").focus({preventScroll:true});
+        if(wasOpen) flashFilters();
+      });
+    };
+    $("closeDialog").onclick=()=>$("detailDialog").close();
+    $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
+
+    /* ---------- 图片入库：本地存储 + 打标签 ---------- */
+    const INGEST_KEY="culture-room-ingested-v1";
+    const TAG_GROUPS=[
+      {key:"type",name:"类型",values:groups.find(g=>g.key==="type").values,multi:false},
+      {key:"region",name:"地区",values:groups.find(g=>g.key==="region").values,multi:true}
+    ];
+    let drafts=[];
+    let ingested=loadIngested();
+    function loadIngested(){
+      try{
+        const raw=localStorage.getItem(INGEST_KEY);
+        const arr=raw?JSON.parse(raw):[];
+        return Array.isArray(arr)?arr:[];
+      }catch(e){return []}
+    }
+    function persistIngested(){
+      try{localStorage.setItem(INGEST_KEY,JSON.stringify(ingested));return true}
+      catch(e){setIngestStatus("本机存储空间不足，图片太多，请先移除部分已入库图片。",true);return false}
+    }
+    function expandTags(key,value){
+      if(key==="region"&&regionTree[value])return [...regionTree[value],value];
+      return [value];
+    }
+    function applyIngestedToPeople(){
+      for(let i=people.length-1;i>=0;i--) if(people[i].ingested) people.splice(i,1);
+      ingested.forEach((p,i)=>people.push(Object.assign({},p,{id:100000+i})));
+      const n=ingested.length,badge=$("ingestCount");
+      badge.textContent=n;badge.hidden=!n;
+    }
+    function defaultTags(){
+      return {type:"节庆",region:[]};
+    }
+    function compressImage(file,maxSide,quality){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(new Error("读取图片失败"));
+        reader.onload=()=>{
+          const img=new Image();
+          img.onerror=()=>reject(new Error("图片解码失败"));
+          img.onload=()=>{
+            const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+            const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+            const c=document.createElement("canvas");c.width=w;c.height=h;
+            const ctx=c.getContext("2d");ctx.fillStyle="#f6f7f3";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+            resolve(c.toDataURL("image/jpeg",quality));
+          };
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function setIngestStatus(msg,error){const el=$("ingestStatus");el.textContent=msg||"";el.classList.toggle("error",!!error)}
+    function tagRowHTML(item,g){
+      const val=item.tags[g.key];
+      const chips=g.values.map(v=>{
+        const on=g.multi?(Array.isArray(val)&&val.includes(v)):val===v;
+        return '<button type="button" class="ing-chip'+(on?' on':'')+'" data-g="'+g.key+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';
+      }).join("");
+      return '<div class="ing-tagrow"><span class="ing-tagname">'+g.name+'</span><div class="ing-chips">'+chips+'</div></div>';
+    }
+    function renderIngestList(){
+      const list=$("ingestList"),empty=$("ingestEmpty");
+      let html="";
+      if(ingested.length){
+        html+='<div class="ing-section-title">已入库 <span>'+ingested.length+'</span></div>';
+        html+=ingested.map((p,i)=>'<div class="ing-item saved"><div class="ing-thumb"><img src="'+p.img+'" alt=""></div><div class="ing-info"><div class="ing-name">'+esc(p.title)+'</div><div class="ing-summary">'+esc((p.tags||[]).join(" · ")||"未打标签")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除'+esc(p.title)+'">移除</button></div>').join("");
+      }
+      if(drafts.length){
+        html+='<div class="ing-section-title">待入库 <span>'+drafts.length+'</span></div>';
+        html+=drafts.map((item,i)=>'<div class="ing-item draft" data-i="'+i+'"><div class="ing-thumb"><img src="'+item.img+'" alt=""></div><div class="ing-fields"><input class="ing-title" type="text" data-i="'+i+'" value="'+esc(item.name)+'" maxlength="30" aria-label="素材名称"><div class="ing-taggrid">'+TAG_GROUPS.map(g=>tagRowHTML(item,g)).join("")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除这张待入库图片">移除</button></div>').join("");
+      }
+      list.innerHTML=html;
+      empty.hidden=!!(ingested.length||drafts.length);
+    }
+    async function handleIngestFiles(fileList){
+      const files=[...fileList].filter(f=>/^image\//.test(f.type));
+      if(!files.length){setIngestStatus("请选择 JPG、PNG 或 WebP 图片。",true);return}
+      setIngestStatus("正在处理 "+files.length+" 张图片…");
+      let ok=0;
+      for(const file of files){
+        try{
+          const img=await compressImage(file,520,0.78);
+          drafts.push({img,name:file.name.replace(/\.[^.]+$/,"").replace(/[<>"']/g,"").slice(0,30)||"未命名",tags:defaultTags()});
+          ok++;
+        }catch(e){}
+      }
+      renderIngestList();
+      setIngestStatus("已暂存 "+ok+" 张，请为每张打标签。");
+    }
+    function openIngest(){renderIngestList();setIngestStatus("");$("ingestDialog").showModal()}
+    $("ingestOpen").onclick=openIngest;
+    $("ingestClose").onclick=()=>$("ingestDialog").close();
+    $("ingestDialog").addEventListener("click",e=>{if(e.target===$("ingestDialog"))$("ingestDialog").close()});
+    const drop=$("ingestDrop");
+    drop.onclick=()=>$("ingestFile").click();
+    drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("ingestFile").click()}};
+    $("ingestFile").onchange=e=>{handleIngestFiles(e.target.files);e.target.value=""};
+    ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+    ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+    drop.addEventListener("drop",e=>{if(e.dataTransfer)handleIngestFiles(e.dataTransfer.files)});
+    $("ingestList").addEventListener("input",e=>{
+      const t=e.target;
+      if(t.classList.contains("ing-title")){drafts[Number(t.dataset.i)].name=t.value.replace(/[<>"']/g,"").slice(0,30)}
+    });
+    $("ingestList").addEventListener("click",e=>{
+      const chip=e.target.closest(".ing-chip");
+      if(chip){
+        const row=chip.closest(".ing-item"),item=drafts[Number(row.dataset.i)],g=chip.dataset.g,v=chip.dataset.v,def=TAG_GROUPS.find(x=>x.key===g);
+        if(def.multi){
+          const cur=item.tags[g]||[];
+          item.tags[g]=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v];
+        }else item.tags[g]=item.tags[g]===v?"":v;
+        renderIngestList();return;
+      }
+      const rm=e.target.closest(".ing-remove");
+      if(rm){
+        const row=rm.closest(".ing-item"),i=Number(rm.dataset.i);
+        if(row.classList.contains("saved")){
+          ingested.splice(i,1);persistIngested();applyIngestedToPeople();
+          invalidateResults();render();
+        }else drafts.splice(i,1);
+        renderIngestList();setIngestStatus("");
+      }
+    });
+    $("ingestClear").onclick=()=>{drafts=[];renderIngestList();setIngestStatus("已清空暂存图片。")};
+    $("ingestSave").onclick=()=>{
+      if(!drafts.length){setIngestStatus("没有待入库的图片。",true);return}
+      let added=0;
+      for(const d of drafts){
+        if(!d.tags.type||!d.tags.region.length){continue}
+        const region=d.tags.region.flatMap(v=>expandTags("region",v));
+        const allTags=[d.tags.type,...new Set(region)];
+        ingested.push({
+          title:d.name||"未命名",img:d.img,ingested:true,tags:allTags,
+          type:d.tags.type,region:[...new Set(region)],
+          tone:"#2c5069",accent:"#c2a06a",bg:"#e9e4d9",
+          desc:"本机上传的文化习俗参考图。",usage:"图片保存在本机浏览器，清除浏览器数据会丢失，请谨慎保管。"
+        });
+        added++;
+      }
+      if(!added){setIngestStatus("请至少为一张图片选好类型和地区。",true);return}
+      if(!persistIngested()){ingested.splice(ingested.length-added,added);return}
+      applyIngestedToPeople();
+      drafts=[];renderIngestList();invalidateResults();render();
+      setIngestStatus("已保存 "+added+" 张到素材库，可在筛选中使用。");
+    };
+    applyIngestedToPeople();
+    render();
+  </script>
+</body>
+</html>

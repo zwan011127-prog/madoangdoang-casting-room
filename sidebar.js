@@ -52,4 +52,39 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+
+  // 尚未上线的入口：点击/回车给出轻提示，不跳转
+  const soonNodes = () => [...document.querySelectorAll('[data-soon]')];
+  if (soonNodes().length) {
+    let toast = document.querySelector('.soon-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'soon-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    let hideTimer;
+    const showSoon = node => {
+      const name = node.getAttribute('data-soon') || '该模块';
+      toast.innerHTML = '<b>' + name + '</b> 正在筹备，即将上线';
+      toast.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+    document.addEventListener('click', event => {
+      const node = event.target.closest('[data-soon]');
+      if (!node) return;
+      event.preventDefault();
+      if (drawerOpen) setDrawer(false, false);
+      showSoon(node);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const node = document.activeElement && document.activeElement.closest('[data-soon]');
+      if (!node) return;
+      event.preventDefault();
+      showSoon(node);
+    });
+  }
 })();

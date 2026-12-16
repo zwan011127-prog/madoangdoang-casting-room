@@ -782,7 +782,10 @@ html[data-sidebar="collapsed"] .nav a:focus-visible::after {
 }
 .crumb { color:var(--muted-2); letter-spacing:.03em; }
 .crumb b { color:var(--ink); }
-.crumb-separator { color:var(--muted-2); }
+.crumb-link { color:var(--dusk-2); text-decoration:none; cursor:pointer; }
+.crumb-link:hover { color:var(--gold-deep); }
+.crumb-link:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:3px; }
+.crumb-separator { color:var(--muted-2); padding:0 .5em; }
 .account { letter-spacing:.24em; color:var(--smoke); font-weight:600; }
 .study-badge { border-color:var(--rule-gold); background:rgba(232,200,112,.14); color:var(--gold-deep); letter-spacing:.12em; }
 .dot { background:var(--gold); box-shadow:0 0 0 3px var(--halo-gold); }
@@ -1121,6 +1124,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .ing-tagname { flex-basis:44px; }
 }
 
+/* 导航：尚未上线的灰态入口 */
+.nav a.nav-soon { color:#93a6b6;cursor:default; }
+.nav a.nav-soon .nav-icon { opacity:.6; }
+.nav a.nav-soon:hover:not(.active) { background:transparent;color:#93a6b6; }
+.nav-soon-tag { margin-left:auto;font-size:10px;letter-spacing:.04em;line-height:1;padding:4px 6px;border-radius:4px;color:#c9b06a;background:rgba(232,200,112,.12);border:1px solid rgba(232,200,112,.3);white-space:nowrap; }
+html[data-sidebar="collapsed"] .nav-soon-tag { display:none; }
+@media(max-width:800px){ .nav-soon-tag { display:inline-block; } }
+/* 轻提示 toast */
+.soon-toast { position:fixed;left:50%;bottom:32px;z-index:120;transform:translate(-50%,12px);max-width:min(88vw,380px);padding:11px 18px;border-radius:8px;color:#f4f1e8;font-size:13px;letter-spacing:.02em;text-align:center;background:linear-gradient(180deg,rgba(23,46,67,.97),rgba(14,31,48,.96));border:1px solid rgba(232,200,112,.42);box-shadow:0 14px 34px rgba(14,31,48,.34),inset 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s; }
+.soon-toast.show { opacity:1;visibility:visible;transform:translate(-50%,0); }
+.soon-toast b { color:#f0d68f;font-weight:600; }
 
 </style>
 </head>
@@ -1129,12 +1143,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     <aside class="rail" id="navigationRail">
       <div class="rail-header"><div class="brand"><span class="brand-mark">◇</span><span class="brand-text">西语短剧<br>情报库</span></div><button class="rail-toggle" id="railToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航" title="展开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 14h4"/></svg></button><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <div class="rail-menu"><div class="rail-label">内容导航</div><nav class="nav" id="siteNav" aria-label="内容导航">
-        <a href="#top" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="#top" class="active" aria-current="page" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span><span class="nav-dot" aria-hidden="true">●</span></a>      </nav></div>
+        <a href="overview.html" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="index.html" class="active" aria-current="page" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span><span class="nav-dot" aria-hidden="true">●</span></a><a href="culture.html" aria-label="文化习俗" title="文化习俗"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="nav-text">文化习俗</span></a><a href="block.html" aria-label="街区" title="街区"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12M15 21V12l6-3v12M3 21h18"/><path d="M7 13h2M7 17h2M18 14h.01M18 18h.01"/></svg></span><span class="nav-text">街区</span></a>      </nav></div>
       <div class="rail-note">选角资料室<br>视觉改版草图 · 仅供内部审阅</div>
     </aside>
     <button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-label="关闭导航"></button>
     <main id="top">
-      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb">麦当当 <span class="crumb-separator">/</span> <b>选角资料室</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
+      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><a href="overview.html" class="crumb-link">总览</a><span class="crumb-separator">/</span><b>人设图库</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
       <div class="content">
         <h1>选角资料室<span class="title-mark">.</span></h1>
         <p class="lead">从人物背景、肤色、气质与人设出发，找到下一张适合角色的脸。</p>
@@ -1716,6 +1730,40 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+  // 尚未上线的入口：点击/回车给出轻提示，不跳转
+  const soonNodes = () => [...document.querySelectorAll('[data-soon]')];
+  if (soonNodes().length) {
+    let toast = document.querySelector('.soon-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'soon-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    let hideTimer;
+    const showSoon = node => {
+      const name = node.getAttribute('data-soon') || '该模块';
+      toast.innerHTML = '<b>' + name + '</b> 正在筹备，即将上线';
+      toast.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+    document.addEventListener('click', event => {
+      const node = event.target.closest('[data-soon]');
+      if (!node) return;
+      event.preventDefault();
+      if (drawerOpen) setDrawer(false, false);
+      showSoon(node);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const node = document.activeElement && document.activeElement.closest('[data-soon]');
+      if (!node) return;
+      event.preventDefault();
+      showSoon(node);
+    });
+  }
 })();
 </script>
 </body>

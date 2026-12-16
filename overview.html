@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵感存档 · 内容总览</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="visual.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="polish.css">
+  <script>try{document.documentElement.dataset.sidebar=localStorage.getItem('persona-sidebar')||'collapsed'}catch{document.documentElement.dataset.sidebar='collapsed'}</script>
+  <script src="sidebar.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" id="navigationRail">
+      <div class="rail-header"><div class="brand"><span class="brand-mark">◇</span><span class="brand-text">西语短剧<br>情报库</span></div><button class="rail-toggle" id="railToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航" title="展开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 14h4"/></svg></button><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rail-menu"><div class="rail-label">内容导航</div><nav class="nav" id="siteNav" aria-label="内容导航">
+        <a href="overview.html" class="active" aria-current="page" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="index.html" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span><span class="nav-dot" aria-hidden="true">●</span></a><a href="culture.html" aria-label="文化习俗" title="文化习俗"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="nav-text">文化习俗</span></a><a href="block.html" aria-label="街区" title="街区"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12M15 21V12l6-3v12M3 21h18"/><path d="M7 13h2M7 17h2M18 14h.01M18 18h.01"/></svg></span><span class="nav-text">街区</span></a>      </nav></div>
+      <div class="rail-note">选角资料室<br>视觉改版草图 · 仅供内部审阅</div>
+    </aside>
+    <button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-label="关闭导航"></button>
+    <main id="top">
+      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><b>总览</b></span><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
+      <div class="content overview-content">
+        <div class="eyebrow">STAFF ROOM <span>/ 内容总览</span></div>
+        <h1>灵感存档<span class="title-mark">.</span></h1>
+        <p class="lead">灵感存档近况：人设图库、文化习俗和街区都可以筛选、入库啦。挑个入口，开始敲定素材与设定。</p>
+
+        <div class="ov-stats" aria-label="灵感存档素材概况">
+          <div class="ov-stat"><div class="ov-stat-num" id="statGallery">12</div><div class="ov-stat-label">人设图库素材</div></div>
+          <div class="ov-stat"><div class="ov-stat-num" id="statCulture">12</div><div class="ov-stat-label">文化习俗素材</div></div>
+          <div class="ov-stat"><div class="ov-stat-num" id="statBlock">12</div><div class="ov-stat-label">街区素材</div></div>
+        </div>
+
+        <div class="section-kicker ov-kicker">内容模块</div>
+        <div class="ov-grid">
+          <a href="index.html" class="ov-card ov-card-live">
+            <span class="ov-card-top"><span class="ov-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="ov-card-state">可用</span></span>
+            <h2>人设图库</h2>
+            <p>按肤色、人物背景、气质、人设等维度筛选演示人物，查看完整档案，并把本地上传的图片纳入筛选。</p>
+            <span class="ov-card-cta">进入图库 →</span>
+          </a>
+          <a href="culture.html" class="ov-card ov-card-live">
+            <span class="ov-card-top"><span class="ov-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="ov-card-state">可用</span></span>
+            <h2>文化习俗</h2>
+            <p>按节庆、礼仪、花纹、服饰、饮食与地域传统筛选参考素材，查看档案，并把本地上传的图片纳入筛选。</p>
+            <span class="ov-card-cta">进入素材库 →</span>
+          </a>
+          <a href="block.html" class="ov-card ov-card-live">
+            <span class="ov-card-top"><span class="ov-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12M15 21V12l6-3v12M3 21h18"/><path d="M7 13h2M7 17h2M18 14h.01M18 18h.01"/></svg></span><span class="ov-card-state">可用</span></span>
+            <h2>街区</h2>
+            <p>按空间场景、地域配乐与环境音效筛选取景与氛围参考素材，查看档案，并把本地上传的图片纳入筛选。</p>
+            <span class="ov-card-cta">进入素材库 →</span>
+          </a>
+        </div>
+
+        <details class="prototype-note"><summary>关于这版演示素材</summary><p>当前为离线示意插画，人物与标签均为演示数据；二级人物背景待人工核对。此页只用于确认视觉与交互方向，不替换正式图库。</p></details>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function(){
+      function total(id,key,base){
+        var el=document.getElementById(id);
+        if(!el)return;
+        try{
+          var raw=localStorage.getItem(key);
+          var arr=raw?JSON.parse(raw):[];
+          if(Array.isArray(arr)) base+=arr.length;
+        }catch(e){}
+        el.textContent=base;
+      }
+      total('statGallery','casting-room-ingested-v1',12);
+      total('statCulture','culture-room-ingested-v1',12);
+      total('statBlock','block-room-ingested-v1',12);
+    })();
+  </script>
+</body>
+</html>
