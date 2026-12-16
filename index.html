@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选角资料室 · 视觉改版草图</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="visual.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="polish.css">
+  <script>try{document.documentElement.dataset.sidebar=localStorage.getItem('persona-sidebar')||'collapsed'}catch{document.documentElement.dataset.sidebar='collapsed'}</script>
+  <script src="sidebar.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" id="navigationRail">
+      <div class="rail-header"><div class="brand"><span class="brand-mark">◇</span><span class="brand-text">西语短剧<br>情报库</span></div><button class="rail-toggle" id="railToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航" title="展开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 14h4"/></svg></button><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="rail-menu"><div class="rail-label">内容导航</div><nav class="nav" id="siteNav" aria-label="内容导航">
+        <a href="#top" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="#top" class="active" aria-current="page" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span><span class="nav-dot" aria-hidden="true">●</span></a>      </nav></div>
+      <div class="rail-note">选角资料室<br>视觉改版草图 · 仅供内部审阅</div>
+    </aside>
+    <button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-label="关闭导航"></button>
+    <main id="top">
+      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb">麦当当 <span class="crumb-separator">/</span> <b>选角资料室</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
+      <div class="content">
+        <h1>选角资料室<span class="title-mark">.</span></h1>
+        <p class="lead">从人物背景、肤色、气质与人设出发，找到下一张适合角色的脸。</p>
+        <div class="layout">
+          <details class="filters" id="filtersPanel">
+            <summary><span class="filter-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span class="filter-trigger-label">筛选标签</span><span class="summary-note" id="filterSummary">展开选择</span><span class="compact-filter-count" id="compactFilterCount" hidden></span></summary>
+            <div class="filter-body">
+              <div class="selected-tray" aria-label="已选标签"><div class="selected-tray-title">已选标签 <span id="selectedTrayCount">0</span></div><div class="selected-tags" id="tokens" aria-live="polite"></div></div>
+              <div id="filterGroups" tabindex="0" role="region" aria-label="标签分类，可上下滚动"></div>
+              <div class="filter-tools"><button class="text-btn" id="reset" type="button">清空标签</button></div>
+            </div>
+          </details>
+          <div class="gallery-pane">
+            <details class="results" id="resultsPanel">
+              <summary class="gallery-heading"><span class="gallery-heading-main"><span class="gallery-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg></span><span class="gallery-heading-title">主图库</span><span class="gallery-total" id="resultSummary" hidden><span id="count">—</span><span>张</span></span><span class="gallery-idle" id="galleryIdle">待筛选</span></span><span class="gallery-toggle"><span id="galleryToggleLabel">展开图库</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/><path class="gallery-toggle-plus" d="M8 3v10"/></svg></span></summary>
+              <div class="results-body" aria-live="polite">
+                <div class="results-head"><p>点击图片，查看完整人物档案</p></div>
+                <div class="grid" id="grid"></div>
+                <div class="more-wrap"><button class="more-btn" id="moreBtn" type="button" hidden>加载更多</button></div>
+                <div class="footer-note">每批最多显示 15 张。演示素材仅用于检验版式与筛选体验。</div>
+              </div>
+            </details>
+            <div class="gallery-placeholder" aria-labelledby="castingStartTitle">
+              <div class="casting-start">
+                <div class="casting-welcome-face" aria-hidden="true">٩(ˊᗜˋ*)و</div>
+                <h2 id="castingStartTitle">欢迎光临麦当当～<br>开始选角吧</h2>
+                <button type="button" class="casting-start-button" id="startCasting" aria-controls="filtersPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>选择角色标签</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="prototype-note"><summary>关于这版演示素材</summary><p>当前为离线示意插画，人物与标签均为演示数据；二级人物背景待人工核对。此页只用于确认视觉与交互方向，不替换正式图库。</p></details>
+      </div>
+    </main>
+  </div>
+  <dialog id="detailDialog"><div class="detail"><div class="detail-visual" id="detailVisual"></div><div class="detail-text"><div class="detail-top"><span class="eyebrow">PERSONA REFERENCE · 演示</span><button type="button" class="close" id="closeDialog" aria-label="关闭">×</button></div><h2 id="detailTitle"></h2><p id="detailDesc"></p><h4>完整标签</h4><div class="tags" id="detailTags"></div><h4>创作使用提示</h4><p id="detailUsage"></p><div class="detail-source">来源：演示数据 · 接入后显示飞书原始记录、审核人与更新时间</div></div></div></dialog>
+
+  <dialog class="ingest-dialog" id="ingestDialog" aria-labelledby="ingestTitle">
+    <form method="dialog" class="ingest-head">
+      <div><div class="ingest-eyebrow">CASTING INTAKE</div><h2 id="ingestTitle">图片入库</h2></div>
+      <button type="button" class="ingest-close" id="ingestClose" aria-label="关闭入库窗口">×</button>
+    </form>
+    <div class="ingest-body">
+      <p class="ingest-tip">选择图片后逐张打标签，保存即加入图库并参与筛选。图片仅保存在本机浏览器，不会上传服务器。</p>
+      <div class="ingest-drop" id="ingestDrop" tabindex="0" role="button" aria-label="选择或拖入图片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+        <span>点击选择图片，或把图片拖到这里</span>
+        <small>支持 JPG / PNG / WebP，可多选</small>
+        <input type="file" id="ingestFile" accept="image/*" multiple hidden>
+      </div>
+      <div class="ingest-list" id="ingestList"></div>
+      <p class="ingest-empty" id="ingestEmpty">还没有待入库的图片。</p>
+    </div>
+    <div class="ingest-foot">
+      <span class="ingest-status" id="ingestStatus" role="status"></span>
+      <button type="button" class="ingest-clear" id="ingestClear">清空暂存</button>
+      <button type="button" class="ingest-save" id="ingestSave">保存到图库</button>
+    </div>
+  </dialog>
+  <script>
+    const vibeTree = {"亲和":["温婉","活泼","慈祥"],"理性":["干练","冷静"],"张力":["凌厉","霸道","明艳"]};
+    const backgroundTree = {
+      "欧洲":["南欧／地中海","北西欧","中东欧"],
+      "亚洲":["东亚","东南亚","南亚","西亚","其他"],
+      "非洲":["北非","撒哈拉以南非洲"],
+      "北美":["美国／加拿大"],
+      "拉丁美洲":["欧裔","原住民／混合背景","非裔"],
+      "大洋洲":["澳大利亚／新西兰"]
+    };
+    const ageRanges = {"儿童":"6–12岁","年少":"13–17岁","成年":"18–39岁","中年":"40–59岁","老年":"60岁以上"};
+    const groups = [
+      {key:"skin",name:"肤色",values:["浅","浅中","中","中深","深"]},
+      {key:"background",name:"人物背景",values:Object.entries(backgroundTree).flatMap(([parent,children])=>[parent,...children])},
+      {key:"gender",name:"角色性别",values:["女","男"]},
+      {key:"socialClass",name:"阶级",values:["富人","大众"]},
+      {key:"vibe",name:"气质",values:Object.entries(vibeTree).flatMap(([parent,children])=>[parent,...children])},
+      {key:"age",name:"年龄",values:Object.keys(ageRanges)},
+      {key:"persona",name:"人设",values:["御姐","弟弟","老实人","巨婴","白莲花","霸总","乖乖女"]}
+    ];
+    const people = [
+      {id:1,title:"温婉的年轻建筑师",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉","干练"],persona:["御姐","乖乖女"],age:"25岁",hair:"#281c1c",bg:"#c7d9cb",shirt:"#8d695b",style:2,desc:"柔和的神情与利落的职业装，适合温柔但有主见的都市角色。",usage:"可作为角色气质和造型方向参考；制作前仍需按剧本地区校准服饰与场景。"},
+      {id:2,title:"沉静的乡村教师",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉"],persona:["老实人","乖乖女"],age:"25岁",hair:"#312523",bg:"#e4d2b4",shirt:"#617b74",style:1,desc:"朴素、亲和的视觉设定，适合日常生活与家庭关系题材。",usage:"适合寻找自然妆发和亲和表情的参考。"},
+      {id:3,title:"温柔的青年医生",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉","干练","冷静"],persona:["老实人"],age:"25岁",hair:"#251f24",bg:"#b8cfcd",shirt:"#d9e7e1",style:3,desc:"干净的造型与平静神态，适合医疗或都市情感剧情。",usage:"职业造型应再核对当地医疗场景的服装和道具。"},
+      {id:4,title:"果断的商业继承人",skin:"中",background:["拉丁美洲"],gender:"女",socialClass:"富人",vibe:["干练","凌厉","霸道"],persona:["御姐","霸总"],age:"30岁",hair:"#201c1e",bg:"#c9c7d9",shirt:"#29394d",style:1,desc:"利落的深色造型，适合家族企业与权力对峙场景。",usage:"可参考轮廓与气场，避免把单一造型当作地区标准。"},
+      {id:5,title:"明朗的大学生",skin:"浅中",background:["欧洲"],gender:"女",socialClass:"大众",vibe:["活泼"],persona:["乖乖女"],age:"20岁",hair:"#6a4431",bg:"#e8d6b9",shirt:"#be7855",style:2,desc:"轻松的日常感，适合校园和朋友群像。",usage:"按具体城市与季节调整服装。"},
+      {id:6,title:"克制的年轻律师",skin:"中深",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["干练","冷静"],persona:["老实人"],age:"30岁",hair:"#252020",bg:"#ccd5d4",shirt:"#3a4e5b",style:0,desc:"正式而克制的形象，适合法律与财产冲突情节。",usage:"可作为衣着氛围参考；法律细节另行查证。"},
+      {id:7,title:"神秘的家族成员",skin:"深",background:["拉丁美洲"],gender:"女",socialClass:"富人",vibe:["冷静","凌厉"],persona:["御姐"],age:"30岁",hair:"#1b1c22",bg:"#b7c4bd",shirt:"#6f4550",style:3,desc:"收敛的表情和强轮廓，适合悬疑反转。",usage:"用光线和服装塑造悬念，避免把肤色与反派身份关联。"},
+      {id:8,title:"热情的咖啡店主",skin:"中",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["活泼"],persona:["弟弟","老实人"],age:"25岁",hair:"#34251e",bg:"#e0cead",shirt:"#5c786a",style:0,desc:"开放、自然的表情，适合生活化配角。",usage:"可参考日常造型和情绪，不据此推断职业刻板印象。"},
+      {id:9,title:"端庄的家族长辈",skin:"浅",background:["欧洲"],gender:"女",socialClass:"大众",vibe:["温婉","慈祥"],persona:[],age:"40岁",hair:"#55413c",bg:"#d6d9d1",shirt:"#7d6573",style:1,desc:"稳重而亲切的长辈形象。",usage:"适合初步定调，细节按人物阶层重做。"},
+      {id:10,title:"独立的新闻记者",skin:"深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["干练","活泼"],persona:["御姐"],age:"25岁",hair:"#211b1b",bg:"#d6c8a9",shirt:"#af6c56",style:3,desc:"具有行动感的职业设定。",usage:"可以参考功能性衣着和自然状态。"},
+      {id:11,title:"沉稳的父亲",skin:"中深",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["温婉","慈祥"],persona:["老实人"],age:"40岁",hair:"#27211f",bg:"#c8d1bd",shirt:"#48636b",style:0,desc:"安静、可靠的家庭角色参考。",usage:"通过表演和场景体现人物关系。"},
+      {id:12,title:"都市新锐设计师",skin:"中",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["活泼","干练","明艳"],persona:["御姐","白莲花"],age:"25岁",hair:"#3b292a",bg:"#c5d6cf",shirt:"#d38566",style:2,desc:"鲜明但不夸张的都市造型。",usage:"服饰细节需按城市与角色收入校准；人设标签是编剧设定，不表示图片中人物的性格。"}
+    ];
+    const chosen = Object.fromEntries(groups.map(g=>[g.key,new Set()]));
+    const openBranches = new Set();
+    const openGroups = new Set();
+    let lastSelection = null;
+    let applied = false;
+    const PAGE_SIZE = 15;
+    let visibleLimit = PAGE_SIZE;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const skinColors = {"浅":"#e7bf9d","浅中":"#d9aa85","中":"#c98c63","中深":"#aa704d","深":"#75482f"};
+    function portrait(p) {
+      if(p.img) return '<img class="ingested-photo" src="'+p.img+'" alt="'+esc(p.title)+'">';
+      const skin=skinColors[p.skin], hair=p.hair, style=p.style;
+      let hairShape = style===2 ? '<path d="M88 126 Q69 36 151 34 Q230 35 211 139 L220 255 L83 255Z" fill="'+hair+'"/>' :
+        style===3 ? '<path d="M77 143 Q70 48 147 39 Q218 37 225 147 Q216 106 200 94 Q184 58 153 82 Q118 102 81 91Z" fill="'+hair+'"/><path d="M80 105 Q58 135 77 226 M218 105 Q241 154 219 230" fill="none" stroke="'+hair+'" stroke-width="22"/>' :
+        style===1 ? '<path d="M86 129 Q72 39 150 38 Q225 39 214 136 Q195 85 176 82 Q129 111 91 101Z" fill="'+hair+'"/><path d="M82 116 Q68 169 89 227 M217 112 Q234 164 212 225" fill="none" stroke="'+hair+'" stroke-width="17"/>' :
+        '<path d="M84 126 Q79 54 149 52 Q214 52 215 125 Q187 87 158 92 Q115 108 84 126Z" fill="'+hair+'"/>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="演示人物插画"><rect width="300" height="300" fill="'+p.bg+'"/><circle cx="245" cy="59" r="67" fill="#ffffff" opacity=".17"/><path d="M30 300 Q45 230 111 217 L191 217 Q264 229 276 300Z" fill="'+p.shirt+'"/><path d="M133 199 L167 199 L173 231 Q151 246 127 230Z" fill="'+skin+'"/>'+hairShape+'<ellipse cx="150" cy="137" rx="62" ry="75" fill="'+skin+'"/><path d="M93 105 Q123 108 147 80 Q177 104 209 104 Q209 64 170 55 Q112 41 88 84Z" fill="'+hair+'"/><path d="M114 138 Q124 132 135 138 M165 138 Q176 132 187 138" fill="none" stroke="#493a36" stroke-width="3.4" stroke-linecap="round"/><circle cx="126" cy="140" r="2.5" fill="#302824"/><circle cx="176" cy="140" r="2.5" fill="#302824"/><path d="M151 145 Q145 161 153 162" fill="none" stroke="#85513f" opacity=".55" stroke-width="2"/><path d="M135 177 Q151 184 168 175" fill="none" stroke="#8e4e45" stroke-width="2.5" stroke-linecap="round"/><path d="M111 218 Q151 252 190 217" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/></svg>';
+    }
+    function ageBucket(age) {
+      const years=Number.parseInt(age,10);
+      if(years>=6&&years<=12)return "儿童";
+      if(years>=13&&years<=17)return "年少";
+      if(years>=18&&years<=39)return "成年";
+      if(years>=40&&years<=59)return "中年";
+      if(years>=60)return "老年";
+      return null;
+    }
+    function backgroundTags(p) {
+      return [...new Set(p.background.flatMap(tag=>{
+        const parent=Object.entries(backgroundTree).find(([,children])=>children.includes(tag))?.[0];
+        return parent?[parent,tag]:[tag];
+      }))];
+    }
+    function allTags(p) {return [p.skin+"肤色",...backgroundTags(p),p.gender,p.socialClass,...p.vibe,ageBucket(p.age),...p.persona].filter(Boolean)}
+    function selected(g,v) {return chosen[g].has(v)}
+    function invalidateResults() {visibleLimit=PAGE_SIZE}
+    function hideIfNoCriteria() {
+      if(groups.some(g=>chosen[g.key].size)) return;
+      applied=false;
+      $("resultsPanel").open=false;
+    }
+    function motionAllowed() {
+      return !!Element.prototype.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    function syncDisclosure(content,expanded,details=null) {
+      if(content._fold) {
+        if(content._expanded!==expanded) animateFold(content,expanded,details);
+        return;
+      }
+      content.hidden=!expanded;
+      content.inert=!expanded;
+      if(details) details.open=expanded;
+    }
+    function animateFold(content,expanded,details=null) {
+      const rect=content.getBoundingClientRect(),current=getComputedStyle(content);
+      const start=rect.height,startOpacity=current.opacity,startTop=current.marginTop,startBottom=current.marginBottom,startPaddingTop=current.paddingTop,startPaddingBottom=current.paddingBottom;
+      if(content._fold) {content._fold.onfinish=null;content._fold.cancel()}
+      if(details) details.open=true;
+      content.hidden=false;
+      content.inert=!expanded;
+      content._expanded=expanded;
+      const finish=()=>{content.hidden=!expanded;if(details) details.open=expanded;content.style.removeProperty("overflow");content._fold=null};
+      if(!motionAllowed()) {finish();return}
+      const natural=content.getBoundingClientRect().height,style=getComputedStyle(content);
+      content.style.overflow="hidden";
+      const animation=content.animate([
+        {height:start+"px",opacity:start?startOpacity:0,marginTop:start?startTop:"0px",marginBottom:start?startBottom:"0px",paddingTop:start?startPaddingTop:"0px",paddingBottom:start?startPaddingBottom:"0px"},
+        {height:(expanded?natural:0)+"px",opacity:expanded?1:0,marginTop:expanded?style.marginTop:"0px",marginBottom:expanded?style.marginBottom:"0px",paddingTop:expanded?style.paddingTop:"0px",paddingBottom:expanded?style.paddingBottom:"0px"}
+      ],{duration:expanded?280:220,easing:"cubic-bezier(.25,.8,.25,1)"});
+      content._fold=animation;
+      animation.onfinish=finish;
+    }
+    function toggle(g,v) {
+      const adding=!selected(g,v);
+      const tree=g==="background"?backgroundTree:g==="vibe"?vibeTree:null;
+      const shouldExpand=!!tree?.[v]&&!openBranches.has(g+":"+v);
+      if(!adding) chosen[g].delete(v);
+      else {
+        if(g==="vibe"||g==="background") {
+          if(tree[v]) tree[v].forEach(child=>chosen[g].delete(child));
+          else Object.entries(tree).forEach(([parent,children])=>{if(children.includes(v)) chosen[g].delete(parent)});
+        }
+        chosen[g].add(v);
+      }
+      if(adding) {applied=true;$("resultsPanel").open=true}
+      hideIfNoCriteria();invalidateResults();render();
+      if(shouldExpand) {
+        openBranches.add(g+":"+v);
+        const button=[...$("filterGroups").querySelectorAll(".branch-toggle")]
+          .find(el=>el.dataset.group===g&&el.dataset.branch===v);
+        if(button) {
+          button.setAttribute("aria-expanded","true");
+          button.setAttribute("aria-label","收起"+v+"二级标签");
+          button.querySelector(".branch-action").textContent="收起";
+          animateFold(button.closest(".vibe-branch").querySelector(".vibe-children"),true);
+        }
+      }
+    }
+    function filterButton(g,v,isParent=false,selectedChildren=0) {
+      const active=selected(g.key,v);
+      const inherited=isParent&&selectedChildren>0&&!active;
+      const label=g.key==="age"?v+'<span class="age-range">'+ageRanges[v]+'</span>':v;
+      return '<button class="option'+(isParent?' parent-option':'')+(active?' selected':'')+(inherited?' has-selected-child':'')+'" type="button" data-group="'+g.key+'" data-value="'+v+'" aria-pressed="'+active+'"'+(inherited?' aria-label="'+v+'，包含'+selectedChildren+'个已选子标签"':'')+'>'+label+'<span class="option-check" aria-hidden="true">'+(inherited?'−':'✓')+'</span></button>';
+    }
+    function renderFilters() {
+      const scrollArea=$("filterGroups"),scrollPosition=scrollArea.scrollTop;
+      if(!scrollArea.children.length) {
+      scrollArea.innerHTML=groups.map(g=>{
+        const tree=g.key==="vibe"?vibeTree:g.key==="background"?backgroundTree:null;
+        const options=tree?'<div class="vibe-branches">'+Object.entries(tree).map(([parent,children])=>{
+          const expanded=openBranches.has(g.key+":"+parent);
+          const count=children.filter(v=>selected(g.key,v)).length;
+          return '<div class="vibe-branch'+(count?' has-selection':'')+'"><div class="branch-row">'+filterButton(g,parent,true,count)+'<button class="branch-toggle" type="button" data-group="'+g.key+'" data-branch="'+parent+'" aria-label="'+(expanded?'收起':'展开')+parent+'二级标签" aria-expanded="'+expanded+'"><span class="branch-action">'+(expanded?'收起':'展开')+'</span></button></div><div class="vibe-children"'+(expanded?'':' hidden')+'>'+children.map(v=>filterButton(g,v)).join("")+'</div></div>';
+        }).join("")+'</div>':'<div class="options">'+g.values.map(v=>filterButton(g,v)).join("")+'</div>';
+        const selectedCount=chosen[g.key].size;
+        return '<details class="filter-group'+(selectedCount?' has-selection':'')+'" data-filter-group="'+g.key+'"'+(openGroups.has(g.key)?' open':'')+'><summary class="filter-name"><span>'+g.name+'</span>'+'<span class="filter-count">已选 '+selectedCount+'</span>'+'</summary><div class="filter-options">'+options+'</div></details>';
+      }).join("");
+
+      document.querySelectorAll(".filter-group").forEach(el=>el.querySelector("summary").addEventListener("click",e=>{
+        e.preventDefault();
+        const expanded=!openGroups.has(el.dataset.filterGroup);
+        expanded?openGroups.add(el.dataset.filterGroup):openGroups.delete(el.dataset.filterGroup);
+        animateFold(el.querySelector(".filter-options"),expanded,el);
+      }));
+      document.querySelectorAll(".option").forEach(el=>el.onclick=()=>toggle(el.dataset.group,el.dataset.value));
+      document.querySelectorAll(".branch-toggle").forEach(el=>el.onclick=()=>{
+        const key=el.dataset.group+":"+el.dataset.branch;
+        const expanded=!openBranches.has(key);
+        expanded?openBranches.add(key):openBranches.delete(key);
+        el.setAttribute("aria-expanded",String(expanded));
+        el.setAttribute("aria-label",(expanded?"收起":"展开")+el.dataset.branch+"二级标签");
+        el.querySelector(".branch-action").textContent=expanded?"收起":"展开";
+        animateFold(el.closest(".vibe-branch").querySelector(".vibe-children"),expanded);
+      });
+      }
+      // Keep controls mounted so focus, scroll and color transitions survive selection.
+      scrollArea.querySelectorAll(".filter-group").forEach(el=>{
+        const key=el.dataset.filterGroup,count=chosen[key].size;
+        el.classList.toggle("has-selection",count>0);
+        el.querySelector(".filter-count").textContent="已选 "+count;
+        el.querySelector(".filter-count").setAttribute("aria-hidden",String(!count));
+        syncDisclosure(el.querySelector(".filter-options"),openGroups.has(key),el);
+      });
+      scrollArea.querySelectorAll(".option").forEach(el=>{
+        const key=el.dataset.group,value=el.dataset.value,active=selected(key,value);
+        const tree=key==="background"?backgroundTree:key==="vibe"?vibeTree:null;
+        const count=el.classList.contains("parent-option")?(tree?.[value]||[]).filter(v=>selected(key,v)).length:0;
+        const inherited=count>0&&!active;
+        el.classList.toggle("selected",active);
+        el.classList.toggle("has-selected-child",inherited);
+        el.setAttribute("aria-pressed",String(active));
+        if(inherited) el.setAttribute("aria-label",value+"，包含"+count+"个已选子标签");
+        else el.removeAttribute("aria-label");
+        const mark=el.querySelector(".option-check"),symbol=inherited?"−":"✓";
+        if(mark.textContent!==symbol) mark.textContent=symbol;
+      });
+      scrollArea.querySelectorAll(".branch-toggle").forEach(el=>{
+        const key=el.dataset.group,value=el.dataset.branch,expanded=openBranches.has(key+":"+value);
+        el.setAttribute("aria-expanded",String(expanded));
+        el.setAttribute("aria-label",(expanded?"收起":"展开")+value+"二级标签");
+        el.querySelector(".branch-action").textContent=expanded?"收起":"展开";
+        const branch=el.closest(".vibe-branch"),tree=key==="background"?backgroundTree:vibeTree;
+        branch.classList.toggle("has-selection",tree[value].some(v=>selected(key,v)));
+        syncDisclosure(branch.querySelector(".vibe-children"),expanded);
+      });
+      const saved=groups.flatMap(g=>[...chosen[g.key]].map(v=>'<button class="token" type="button" data-group="'+g.key+'" data-value="'+v+'" aria-label="移除'+g.name+'标签：'+v+'" title="移除标签">'+(g.key==="skin"?v+"肤色":v)+' ×</button>'));
+      $("tokens").innerHTML=saved.length?saved.join(""):'<span class="selected-empty">选中的标签会保存在这里</span>';
+      $("selectedTrayCount").textContent=saved.length;
+      scrollArea.scrollTop=scrollPosition;
+      document.querySelectorAll(".token").forEach(el=>el.onclick=()=>toggle(el.dataset.group,el.dataset.value));
+    }
+    function valueMatches(p,key,v) {
+      return key==="background"?p.background.some(tag=>tag===v||(backgroundTree[v]||[]).includes(tag)):
+        key==="vibe"?(vibeTree[v]?vibeTree[v].some(child=>p.vibe.includes(child)):p.vibe.includes(v)):
+        key==="persona"?p.persona.includes(v):key==="age"?ageBucket(p.age)===v:p[key]===v;
+    }
+    function matchingTags(p) {
+      return groups.flatMap(g=>[...chosen[g.key]].filter(v=>valueMatches(p,g.key,v)).map(v=>g.key==="skin"?v+"肤色":v));
+    }
+    function matches(p) {
+      const facet=groups.every(g=>chosen[g.key].size===0 || [...chosen[g.key]].some(v=>valueMatches(p,g.key,v)));
+      return facet;
+    }
+    function layoutMasonry() {
+      const grid=$("grid"), cards=[...grid.querySelectorAll(".card")];
+      if(!cards.length) return;
+      const narrow=window.matchMedia("(max-width:560px)").matches;
+      const gap=narrow?10:18, minWidth=narrow?150:210;
+      const count=Math.max(1,Math.floor((grid.clientWidth+gap)/(minWidth+gap)));
+      if(grid.querySelectorAll(":scope > .masonry-column").length===count) return;
+      const columns=Array.from({length:count},()=>{const col=document.createElement("div");col.className="masonry-column";return col});
+      grid.replaceChildren(...columns);
+      cards.forEach(card=>{
+        columns.reduce((shortest,col)=>col.offsetHeight<shortest.offsetHeight?col:shortest).append(card);
+      });
+    }
+    function renderGrid() {
+      if(!applied) {$("grid").innerHTML="";$("count").textContent="—";$("moreBtn").hidden=true;return}
+      const found=people.filter(matches);
+      $("count").textContent=found.length;
+      $("grid").innerHTML=found.length?found.slice(0,visibleLimit).map(p=>'<button type="button" class="card" data-id="'+p.id+'"><div class="visual demo-visual">'+portrait(p)+'</div><div class="card-body"><h3>'+p.title+'</h3><div class="tags">'+matchingTags(p).map(t=>'<span class="tag">'+t+'</span>').join("")+'</div></div></button>').join(""):'<div class="empty"><h3>暂时没有完全匹配的人设</h3><p>试着移除一个标签，或换一个设定年龄。</p><button class="text-btn" id="emptyReset" type="button">清空筛选</button></div>';
+      layoutMasonry();
+      $("moreBtn").hidden=found.length<=visibleLimit;
+      $("moreBtn").textContent="再加载 "+Math.min(PAGE_SIZE,found.length-visibleLimit)+" 张";
+      document.querySelectorAll(".card").forEach(el=>el.onclick=()=>openDetail(people.find(p=>p.id===Number(el.dataset.id))));
+      if($("emptyReset")) $("emptyReset").onclick=reset;
+    }
+    function render() {
+      renderFilters();renderGrid();
+      const n=groups.reduce((sum,g)=>sum+chosen[g.key].size,0);
+      $("filterSummary").textContent=n?"已选 "+n+" 个":"展开选择";
+      $("compactFilterCount").textContent=n;
+      $("compactFilterCount").hidden=!n;
+      $("resultSummary").hidden=!applied;
+      $("galleryIdle").hidden=applied;
+      $("galleryToggleLabel").textContent=$("resultsPanel").open?"收起图库":"展开图库";
+    }
+    function reset() {groups.forEach(g=>chosen[g.key].clear());openBranches.clear();openGroups.clear();lastSelection=null;applied=false;$("resultsPanel").open=false;invalidateResults();render()}
+    function openDetail(p) {$("detailVisual").innerHTML=portrait(p);$("detailTitle").textContent=p.title;$("detailDesc").textContent=p.desc;$("detailUsage").textContent=p.usage;$("detailTags").innerHTML=allTags(p).map(t=>'<span class="tag">'+t+'</span>').join("");$("detailDialog").showModal()}
+    $("resultsPanel").addEventListener("toggle",()=>{
+      if($("resultsPanel").open){
+        const first=!applied;
+        applied=true;
+        invalidateResults();
+        if(first) render(); else renderGrid();
+      }
+      $("galleryToggleLabel").textContent=$("resultsPanel").open?"收起图库":"展开图库";
+    });
+    $("moreBtn").onclick=()=>{visibleLimit+=PAGE_SIZE;renderGrid()};
+    $("filtersPanel").addEventListener("toggle",()=>{
+      const isOpen=$("filtersPanel").open;
+      document.querySelector(".layout").classList.toggle("filters-open",isOpen);
+      if(!groups.some(g=>chosen[g.key].size)) $("filterSummary").textContent=isOpen?"选择条件":"展开选择";
+    });
+    if("ResizeObserver" in window) new ResizeObserver(layoutMasonry).observe($("grid"));
+    else window.addEventListener("resize",layoutMasonry);
+    $("reset").onclick=reset;
+    function flashFilters(){
+      const panel=$("filtersPanel");
+      if(panel._flash){try{panel._flash.cancel()}catch{}}
+      if(panel._flashTimer) clearTimeout(panel._flashTimer);
+      panel.style.outline="";panel.style.outlineOffset="";panel.style.boxShadow="";
+      const baseShadow=getComputedStyle(panel).boxShadow;
+      const glow="0 0 0 6px rgba(194,160,106,.3), 0 18px 44px rgba(36,50,74,.18)";
+      if(motionAllowed()){
+        panel._flash=panel.animate([
+          {outline:"0px solid rgba(194,160,106,0)",outlineOffset:"2px",boxShadow:baseShadow},
+          {outline:"3px solid rgba(194,160,106,.92)",outlineOffset:"3px",boxShadow:glow,offset:.4},
+          {outline:"0px solid rgba(194,160,106,0)",outlineOffset:"2px",boxShadow:baseShadow}
+        ],{duration:680,easing:"ease-out"});
+      } else {
+        panel.style.outline="3px solid rgba(194,160,106,.92)";
+        panel.style.outlineOffset="3px";
+        panel.style.boxShadow=glow;
+        panel._flashTimer=setTimeout(()=>{panel.style.outline="";panel.style.outlineOffset="";panel.style.boxShadow=""},380);
+      }
+    }
+    $("startCasting").onclick=()=>{
+      const wasOpen=$("filtersPanel").open;
+      $("filtersPanel").open=true;
+      document.querySelector(".layout").classList.add("filters-open");
+      requestAnimationFrame(()=>{
+        $("filtersPanel").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+        $("filterGroups").focus({preventScroll:true});
+        if(wasOpen) flashFilters();
+      });
+    };
+    $("closeDialog").onclick=()=>$("detailDialog").close();
+    $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
+
+    /* ---------- 图片入库：本地存储 + 打标签 ---------- */
+    const INGEST_KEY="casting-room-ingested-v1";
+    const AGE_VALUE={"儿童":"9岁","年少":"15岁","成年":"28岁","中年":"45岁","老年":"68岁"};
+    const TAG_GROUPS=[
+      {key:"skin",name:"肤色",values:groups.find(g=>g.key==="skin").values,multi:false},
+      {key:"background",name:"人物背景",values:groups.find(g=>g.key==="background").values,multi:true},
+      {key:"gender",name:"角色性别",values:["女","男"],multi:false},
+      {key:"socialClass",name:"阶级",values:["富人","大众"],multi:false},
+      {key:"vibe",name:"气质",values:groups.find(g=>g.key==="vibe").values,multi:true},
+      {key:"age",name:"年龄",values:Object.keys(ageRanges),multi:false},
+      {key:"persona",name:"人设",values:groups.find(g=>g.key==="persona").values,multi:true}
+    ];
+    let drafts=[];
+    let ingested=loadIngested();
+    function loadIngested(){
+      try{
+        const raw=localStorage.getItem(INGEST_KEY);
+        const arr=raw?JSON.parse(raw):[];
+        return Array.isArray(arr)?arr:[];
+      }catch(e){return []}
+    }
+    function persistIngested(){
+      try{localStorage.setItem(INGEST_KEY,JSON.stringify(ingested));return true}
+      catch(e){setIngestStatus("本机存储空间不足，图片太多，请先移除部分已入库图片。",true);return false}
+    }
+    function expandTags(key,value){
+      if(key==="background"&&backgroundTree[value])return [...backgroundTree[value],value];
+      if(key==="vibe"&&vibeTree[value])return [...vibeTree[value],value];
+      if(key==="age")return [];
+      return [value];
+    }
+    function applyIngestedToPeople(){
+      for(let i=people.length-1;i>=0;i--) if(people[i].ingested) people.splice(i,1);
+      ingested.forEach((p,i)=>people.push(Object.assign({},p,{id:100000+i})));
+      const n=ingested.length,badge=$("ingestCount");
+      badge.textContent=n;badge.hidden=!n;
+    }
+    function defaultTags(){
+      const t={skin:"中深",background:[],gender:"女",socialClass:"大众",vibe:[],age:"成年",persona:[]};
+      return t;
+    }
+    function compressImage(file,maxSide,quality){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(new Error("读取图片失败"));
+        reader.onload=()=>{
+          const img=new Image();
+          img.onerror=()=>reject(new Error("图片解码失败"));
+          img.onload=()=>{
+            const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+            const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+            const c=document.createElement("canvas");c.width=w;c.height=h;
+            const ctx=c.getContext("2d");ctx.fillStyle="#f6f7f3";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+            resolve(c.toDataURL("image/jpeg",quality));
+          };
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function setIngestStatus(msg,error){const el=$("ingestStatus");el.textContent=msg||"";el.classList.toggle("error",!!error)}
+    function tagRowHTML(item,g){
+      const val=item.tags[g.key];
+      const chips=g.values.map(v=>{
+        const on=g.multi?(Array.isArray(val)&&val.includes(v)):val===v;
+        return '<button type="button" class="ing-chip'+(on?' on':'')+'" data-g="'+g.key+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';
+      }).join("");
+      return '<div class="ing-tagrow"><span class="ing-tagname">'+g.name+'</span><div class="ing-chips">'+chips+'</div></div>';
+    }
+    function renderIngestList(){
+      const list=$("ingestList"),empty=$("ingestEmpty");
+      let html="";
+      if(ingested.length){
+        html+='<div class="ing-section-title">已入库 <span>'+ingested.length+'</span></div>';
+        html+=ingested.map((p,i)=>'<div class="ing-item saved"><div class="ing-thumb"><img src="'+p.img+'" alt=""></div><div class="ing-info"><div class="ing-name">'+esc(p.title)+'</div><div class="ing-summary">'+esc((p.tags||[]).join(" · ")||"未打标签")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除'+esc(p.title)+'">移除</button></div>').join("");
+      }
+      if(drafts.length){
+        html+='<div class="ing-section-title">待入库 <span>'+drafts.length+'</span></div>';
+        html+=drafts.map((item,i)=>'<div class="ing-item draft" data-i="'+i+'"><div class="ing-thumb"><img src="'+item.img+'" alt=""></div><div class="ing-fields"><input class="ing-title" type="text" data-i="'+i+'" value="'+esc(item.name)+'" maxlength="30" aria-label="人物名称"><div class="ing-taggrid">'+TAG_GROUPS.map(g=>tagRowHTML(item,g)).join("")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除这张待入库图片">移除</button></div>').join("");
+      }
+      list.innerHTML=html;
+      empty.hidden=!!(ingested.length||drafts.length);
+    }
+    async function handleIngestFiles(fileList){
+      const files=[...fileList].filter(f=>/^image\//.test(f.type));
+      if(!files.length){setIngestStatus("请选择 JPG、PNG 或 WebP 图片。",true);return}
+      setIngestStatus("正在处理 "+files.length+" 张图片…");
+      let ok=0;
+      for(const file of files){
+        try{
+          const img=await compressImage(file,520,0.78);
+          drafts.push({img,name:file.name.replace(/\.[^.]+$/,"").replace(/[<>"']/g,"").slice(0,30)||"未命名",tags:defaultTags()});
+          ok++;
+        }catch(e){}
+      }
+      renderIngestList();
+      setIngestStatus("已暂存 "+ok+" 张，请为每张打标签。");
+    }
+    function openIngest(){renderIngestList();setIngestStatus("");$("ingestDialog").showModal()}
+    $("ingestOpen").onclick=openIngest;
+    $("ingestClose").onclick=()=>$("ingestDialog").close();
+    $("ingestDialog").addEventListener("click",e=>{if(e.target===$("ingestDialog"))$("ingestDialog").close()});
+    const drop=$("ingestDrop");
+    drop.onclick=()=>$("ingestFile").click();
+    drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("ingestFile").click()}};
+    $("ingestFile").onchange=e=>{handleIngestFiles(e.target.files);e.target.value=""};
+    ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+    ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+    drop.addEventListener("drop",e=>{if(e.dataTransfer)handleIngestFiles(e.dataTransfer.files)});
+    $("ingestList").addEventListener("input",e=>{
+      const t=e.target;
+      if(t.classList.contains("ing-title")){drafts[Number(t.dataset.i)].name=t.value.replace(/[<>"']/g,"").slice(0,30)}
+    });
+    $("ingestList").addEventListener("click",e=>{
+      const chip=e.target.closest(".ing-chip");
+      if(chip){
+        const row=chip.closest(".ing-item"),item=drafts[Number(row.dataset.i)],g=chip.dataset.g,v=chip.dataset.v,def=TAG_GROUPS.find(x=>x.key===g);
+        if(def.multi){
+          const cur=item.tags[g]||[];
+          item.tags[g]=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v];
+        }else item.tags[g]=item.tags[g]===v?"":v;
+        renderIngestList();return;
+      }
+      const rm=e.target.closest(".ing-remove");
+      if(rm){
+        const row=rm.closest(".ing-item"),i=Number(rm.dataset.i);
+        if(row.classList.contains("saved")){
+          ingested.splice(i,1);persistIngested();applyIngestedToPeople();
+          invalidateResults();render();
+        }else drafts.splice(i,1);
+        renderIngestList();setIngestStatus("");
+      }
+    });
+    $("ingestClear").onclick=()=>{drafts=[];renderIngestList();setIngestStatus("已清空暂存图片。")};
+    $("ingestSave").onclick=()=>{
+      if(!drafts.length){setIngestStatus("没有待入库的图片。",true);return}
+      let added=0;
+      for(const d of drafts){
+        if(!d.tags.skin||!d.tags.gender||!d.tags.socialClass||!d.tags.age){continue}
+        const background=d.tags.background.flatMap(v=>expandTags("background",v));
+        const vibe=d.tags.vibe.flatMap(v=>expandTags("vibe",v));
+        const persona=d.tags.persona.slice();
+        const allTags=[d.tags.skin+"肤色",...background,d.tags.gender,d.tags.socialClass,...vibe,AGE_VALUE[d.tags.age],...persona].filter(Boolean);
+        ingested.push({
+          title:d.name||"未命名",img:d.img,ingested:true,tags:allTags,
+          skin:d.tags.skin,background:[...new Set(background)],gender:d.tags.gender,
+          socialClass:d.tags.socialClass,vibe:[...new Set(vibe)],persona:persona,
+          age:AGE_VALUE[d.tags.age]||"28岁",
+          hair:"#2a2220",bg:"#dfe6e9",shirt:"#5c6f7a",style:0,
+          desc:"本机上传的选角参考图。",usage:"图片保存在本机浏览器，清除浏览器数据会丢失，请谨慎保管。"
+        });
+        added++;
+      }
+      if(!added){setIngestStatus("请至少为一张图片选好肤色、性别、阶级和年龄。",true);return}
+      if(!persistIngested()){ingested.splice(ingested.length-added,added);return}
+      applyIngestedToPeople();
+      drafts=[];renderIngestList();invalidateResults();render();
+      setIngestStatus("已保存 "+added+" 张到图库，可在筛选中使用。");
+    };
+    applyIngestedToPeople();
+    render();
+  </script>
+</body>
+</html>
