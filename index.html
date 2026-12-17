@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="refinement.css">
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="gallery-theme.css">
+  <link rel="stylesheet" href="nav-hover.css">
+  <link rel="stylesheet" href="ingest-light.css">
   <script>try{document.documentElement.dataset.sidebar=localStorage.getItem('persona-sidebar')||'collapsed'}catch{document.documentElement.dataset.sidebar='collapsed'}</script>
   <script src="sidebar.js" defer></script>
 </head>
@@ -19,11 +22,11 @@
       <div class="rail-header"><div class="brand"><span class="brand-mark">◇</span><span class="brand-text">西语短剧<br>情报库</span></div><button class="rail-toggle" id="railToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航" title="展开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 14h4"/></svg></button><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <div class="rail-menu"><div class="rail-label">内容导航</div><nav class="nav" id="siteNav" aria-label="内容导航">
         <a href="overview.html" aria-label="总览" title="总览"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">总览</span></a><a href="index.html" class="active" aria-current="page" aria-label="人设图库" title="人设图库"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-7 12-7 12 0"/></svg></span><span class="nav-text">人设图库</span><span class="nav-dot" aria-hidden="true">●</span></a><a href="culture.html" aria-label="文化习俗" title="文化习俗"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="nav-text">文化习俗</span></a><a href="block.html" aria-label="街区" title="街区"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12M15 21V12l6-3v12M3 21h18"/><path d="M7 13h2M7 17h2M18 14h.01M18 18h.01"/></svg></span><span class="nav-text">街区</span></a>      </nav></div>
-      <div class="rail-note">选角资料室<br>视觉改版草图 · 仅供内部审阅</div>
+      <div class="rail-note">选角资料室</div>
     </aside>
     <button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-label="关闭导航"></button>
     <main id="top">
-      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><a href="overview.html" class="crumb-link">总览</a><span class="crumb-separator">/</span><b>人设图库</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button><span class="account">VISUAL STUDY <span class="study-badge">视觉草图</span></span></div>
+      <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><a href="overview.html" class="crumb-link">总览</a><span class="crumb-separator">/</span><b>人设图库</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button></div>
       <div class="content">
         <h1>选角资料室<span class="title-mark">.</span></h1>
         <p class="lead">从人物背景、肤色、气质与人设出发，找到下一张适合角色的脸。</p>
@@ -43,7 +46,7 @@
                 <div class="results-head"><p>点击图片，查看完整人物档案</p></div>
                 <div class="grid" id="grid"></div>
                 <div class="more-wrap"><button class="more-btn" id="moreBtn" type="button" hidden>加载更多</button></div>
-                <div class="footer-note">每批最多显示 15 张。演示素材仅用于检验版式与筛选体验。</div>
+                <div class="footer-note">每批最多显示 15 张。</div>
               </div>
             </details>
             <div class="gallery-placeholder" aria-labelledby="castingStartTitle">
@@ -55,11 +58,10 @@
             </div>
           </div>
         </div>
-        <details class="prototype-note"><summary>关于这版演示素材</summary><p>当前为离线示意插画，人物与标签均为演示数据；二级人物背景待人工核对。此页只用于确认视觉与交互方向，不替换正式图库。</p></details>
       </div>
     </main>
   </div>
-  <dialog id="detailDialog"><div class="detail"><div class="detail-visual" id="detailVisual"></div><div class="detail-text"><div class="detail-top"><span class="eyebrow">PERSONA REFERENCE · 演示</span><button type="button" class="close" id="closeDialog" aria-label="关闭">×</button></div><h2 id="detailTitle"></h2><p id="detailDesc"></p><h4>完整标签</h4><div class="tags" id="detailTags"></div><h4>创作使用提示</h4><p id="detailUsage"></p><div class="detail-source">来源：演示数据 · 接入后显示飞书原始记录、审核人与更新时间</div></div></div></dialog>
+  <dialog id="detailDialog"><div class="detail"><div class="detail-visual" id="detailVisual"></div><div class="detail-text"><div class="detail-top"><button type="button" class="close" id="closeDialog" aria-label="关闭">×</button></div><h2 id="detailTitle"></h2><h4>完整标签</h4><div class="tags" id="detailTags"></div><h4>创作使用提示</h4><p id="detailUsage"></p></div></div></dialog>
 
   <dialog class="ingest-dialog" id="ingestDialog" aria-labelledby="ingestTitle">
     <form method="dialog" class="ingest-head">
@@ -134,7 +136,7 @@
         style===3 ? '<path d="M77 143 Q70 48 147 39 Q218 37 225 147 Q216 106 200 94 Q184 58 153 82 Q118 102 81 91Z" fill="'+hair+'"/><path d="M80 105 Q58 135 77 226 M218 105 Q241 154 219 230" fill="none" stroke="'+hair+'" stroke-width="22"/>' :
         style===1 ? '<path d="M86 129 Q72 39 150 38 Q225 39 214 136 Q195 85 176 82 Q129 111 91 101Z" fill="'+hair+'"/><path d="M82 116 Q68 169 89 227 M217 112 Q234 164 212 225" fill="none" stroke="'+hair+'" stroke-width="17"/>' :
         '<path d="M84 126 Q79 54 149 52 Q214 52 215 125 Q187 87 158 92 Q115 108 84 126Z" fill="'+hair+'"/>';
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="演示人物插画"><rect width="300" height="300" fill="'+p.bg+'"/><circle cx="245" cy="59" r="67" fill="#ffffff" opacity=".17"/><path d="M30 300 Q45 230 111 217 L191 217 Q264 229 276 300Z" fill="'+p.shirt+'"/><path d="M133 199 L167 199 L173 231 Q151 246 127 230Z" fill="'+skin+'"/>'+hairShape+'<ellipse cx="150" cy="137" rx="62" ry="75" fill="'+skin+'"/><path d="M93 105 Q123 108 147 80 Q177 104 209 104 Q209 64 170 55 Q112 41 88 84Z" fill="'+hair+'"/><path d="M114 138 Q124 132 135 138 M165 138 Q176 132 187 138" fill="none" stroke="#493a36" stroke-width="3.4" stroke-linecap="round"/><circle cx="126" cy="140" r="2.5" fill="#302824"/><circle cx="176" cy="140" r="2.5" fill="#302824"/><path d="M151 145 Q145 161 153 162" fill="none" stroke="#85513f" opacity=".55" stroke-width="2"/><path d="M135 177 Q151 184 168 175" fill="none" stroke="#8e4e45" stroke-width="2.5" stroke-linecap="round"/><path d="M111 218 Q151 252 190 217" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/></svg>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="人物插画"><rect width="300" height="300" fill="'+p.bg+'"/><circle cx="245" cy="59" r="67" fill="#ffffff" opacity=".17"/><path d="M30 300 Q45 230 111 217 L191 217 Q264 229 276 300Z" fill="'+p.shirt+'"/><path d="M133 199 L167 199 L173 231 Q151 246 127 230Z" fill="'+skin+'"/>'+hairShape+'<ellipse cx="150" cy="137" rx="62" ry="75" fill="'+skin+'"/><path d="M93 105 Q123 108 147 80 Q177 104 209 104 Q209 64 170 55 Q112 41 88 84Z" fill="'+hair+'"/><path d="M114 138 Q124 132 135 138 M165 138 Q176 132 187 138" fill="none" stroke="#493a36" stroke-width="3.4" stroke-linecap="round"/><circle cx="126" cy="140" r="2.5" fill="#302824"/><circle cx="176" cy="140" r="2.5" fill="#302824"/><path d="M151 145 Q145 161 153 162" fill="none" stroke="#85513f" opacity=".55" stroke-width="2"/><path d="M135 177 Q151 184 168 175" fill="none" stroke="#8e4e45" stroke-width="2.5" stroke-linecap="round"/><path d="M111 218 Q151 252 190 217" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/></svg>';
     }
     function ageBucket(age) {
       const years=Number.parseInt(age,10);
@@ -336,7 +338,7 @@
       $("galleryToggleLabel").textContent=$("resultsPanel").open?"收起图库":"展开图库";
     }
     function reset() {groups.forEach(g=>chosen[g.key].clear());openBranches.clear();openGroups.clear();lastSelection=null;applied=false;$("resultsPanel").open=false;invalidateResults();render()}
-    function openDetail(p) {$("detailVisual").innerHTML=portrait(p);$("detailTitle").textContent=p.title;$("detailDesc").textContent=p.desc;$("detailUsage").textContent=p.usage;$("detailTags").innerHTML=allTags(p).map(t=>'<span class="tag">'+t+'</span>').join("");$("detailDialog").showModal()}
+    function openDetail(p) {$("detailVisual").innerHTML=portrait(p);$("detailTitle").textContent=p.title;$("detailUsage").textContent=p.usage;$("detailTags").innerHTML=allTags(p).map(t=>'<span class="tag">'+t+'</span>').join("");$("detailDialog").showModal()}
     $("resultsPanel").addEventListener("toggle",()=>{
       if($("resultsPanel").open){
         const first=!applied;
@@ -466,7 +468,7 @@
       }
       if(drafts.length){
         html+='<div class="ing-section-title">待入库 <span>'+drafts.length+'</span></div>';
-        html+=drafts.map((item,i)=>'<div class="ing-item draft" data-i="'+i+'"><div class="ing-thumb"><img src="'+item.img+'" alt=""></div><div class="ing-fields"><input class="ing-title" type="text" data-i="'+i+'" value="'+esc(item.name)+'" maxlength="30" aria-label="人物名称"><div class="ing-taggrid">'+TAG_GROUPS.map(g=>tagRowHTML(item,g)).join("")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除这张待入库图片">移除</button></div>').join("");
+        html+=drafts.map((item,i)=>'<div class="ing-item draft" data-i="'+i+'"><div class="ing-thumb"><img src="'+item.img+'" alt=""></div><div class="ing-fields"><input class="ing-title" type="text" data-i="'+i+'" value="'+esc(item.name)+'" maxlength="30" aria-label="人物名称"><div class="ing-usage-row"><label class="ing-usage-label" for="ing-usage-'+i+'">创作使用提示</label><input id="ing-usage-'+i+'" class="ing-usage" type="text" data-i="'+i+'" value="'+esc(item.usage||"")+'" maxlength="120" placeholder="选填，例如：适合日常场景的妆发参考" aria-label="创作使用提示"></div><div class="ing-taggrid">'+TAG_GROUPS.map(g=>tagRowHTML(item,g)).join("")+'</div></div><button type="button" class="ing-remove" data-i="'+i+'" aria-label="移除这张待入库图片">移除</button></div>').join("");
       }
       list.innerHTML=html;
       empty.hidden=!!(ingested.length||drafts.length);
@@ -479,7 +481,7 @@
       for(const file of files){
         try{
           const img=await compressImage(file,520,0.78);
-          drafts.push({img,name:file.name.replace(/\.[^.]+$/,"").replace(/[<>"']/g,"").slice(0,30)||"未命名",tags:defaultTags()});
+          drafts.push({img,name:file.name.replace(/\.[^.]+$/,"").replace(/[<>"']/g,"").slice(0,30)||"未命名",tags:defaultTags(),usage:""});
           ok++;
         }catch(e){}
       }
@@ -500,6 +502,7 @@
     $("ingestList").addEventListener("input",e=>{
       const t=e.target;
       if(t.classList.contains("ing-title")){drafts[Number(t.dataset.i)].name=t.value.replace(/[<>"']/g,"").slice(0,30)}
+      else if(t.classList.contains("ing-usage")){drafts[Number(t.dataset.i)].usage=t.value.replace(/[<>"']/g,"").slice(0,120)}
     });
     $("ingestList").addEventListener("click",e=>{
       const chip=e.target.closest(".ing-chip");
@@ -537,7 +540,7 @@
           socialClass:d.tags.socialClass,vibe:[...new Set(vibe)],persona:persona,
           age:AGE_VALUE[d.tags.age]||"28岁",
           hair:"#2a2220",bg:"#dfe6e9",shirt:"#5c6f7a",style:0,
-          desc:"本机上传的选角参考图。",usage:"图片保存在本机浏览器，清除浏览器数据会丢失，请谨慎保管。"
+          desc:"本机上传的选角参考图。",usage:d.usage||"未填写创作使用提示。"
         });
         added++;
       }

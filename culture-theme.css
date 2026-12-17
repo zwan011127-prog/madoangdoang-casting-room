@@ -1,0 +1,699 @@
+/* ============================================================
+   culture-theme.css — 文化习俗专属视觉覆盖层 · 午后宝石 / BERRY & CREAM
+   ------------------------------------------------------------
+   仅在 culture.html 于 polish.css 之后引入，只作用于文化习俗页。
+   删除该 <link> 即完全还原，其他三页不受影响。
+
+   色板（取自参考图「午后三时の宝石」）：
+     浆果酒红 #6C1A21 · 樱桃红 #B92C2C
+     奶油金   #CEA257 · 沙米   #D1B9A9 · 香草雾 #E5E0CD
+   以香草雾浅底为主、酒红为墨、奶油金描线，整体浅亮、白天清晰。
+
+   只覆盖颜色 / 阴影 / 边框 / 背景 / 滤镜 / 字重字距 / 留白等视觉属性。
+   不改动 display / position / transform / transition / 结构与任何 JS 行为。
+   ============================================================ */
+
+/* ---------- 配色系统（仅本页 :root） ---------- */
+:root {
+  --nav-expand-bg:#5c1b20;  /* 折叠侧栏展开胶囊 · 酒红（比侧栏略亮一档） */
+  /* 上传入库弹窗 · 酒红适配（浅底上用稍亮的酒红保证可读） */
+  --ing-accent:#7a2229; --ing-accent-rgb:122,34,41; --ing-accent-hover:#5c1b20;
+  --ing-secondary:#b8913f; --ing-secondary-rgb:184,145,63;
+  --parchment:#f7f2e5;      /* 香草雾 · 主底 */
+  --parchment-hi:#fdfaf1;   /* 奶油白 · 高光 */
+  --parchment-2:#f0e8d6;    /* 沙米 · 图片衬底 */
+  --dusk:#6c1a21;           /* 浆果酒红 · 主墨色 */
+  --dusk-2:#8a4a3f;         /* 酒红柔化 */
+  --azure:#b8913f;          /* 奶油金 · 描线 */
+  --gold-blue:#c9a86a;      /* 淡金 */
+  --gold:#cea257;           /* 奶油金箔 */
+  --gold-deep:#b0812f;      /* 深金锚点 */
+  --smoke:#8a7361;          /* 暖褐灰 · 副文字 */
+  --ink:#4a2b28;            /* 深酒褐 · 正文墨色 */
+  --ink-soft:#6b4a42;
+  --muted:#8a7565;          /* 辅助文字 */
+  --muted-2:#a89980;        /* 更弱界面文字 */
+  --rule:rgba(108,26,33,.13);          /* 酒红发丝线 */
+  --rule-strong:rgba(108,26,33,.26);
+  --rule-gold:rgba(206,162,87,.55);    /* 金描线细线 */
+  --glass-line:rgba(255,255,255,.9);
+  --glass-top:inset 0 1px rgba(255,255,255,.95);
+  --glass-edge:var(--glass-top), inset 0 0 0 1px rgba(206,162,87,.28);
+  --halo:rgba(90,26,20,.12);          /* 酒红柔影 */
+  --halo-gold:rgba(206,162,87,.3);    /* 金箔柔光 */
+  --shadow:0 1px 1px rgba(90,26,20,.05), 0 12px 30px rgba(90,40,28,.09);
+  --blur:blur(12px) saturate(1.06);
+
+  --font-serif:"Playfair Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans:"Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html { -webkit-text-size-adjust:100%; }
+
+/* ---------- 底雾：玄底描金芍药剪影 + 中心奶油雾留白，浅亮护字 ---------- */
+body::before {
+  display:block;
+  background-image:
+    radial-gradient(ellipse 64% 58% at 50% 42%, rgba(253,250,242,.95) 0%, rgba(252,248,238,.88) 42%, rgba(249,243,230,.62) 72%, rgba(244,236,220,.36) 100%),
+    url('assets/peony-gold.png');
+  background-size:cover, cover;
+  background-position:center, center center;
+  background-repeat:no-repeat;
+  background-attachment:fixed, fixed;
+  /* 与石青远山/暖金城市统一为淡墨调：提亮去色降对比，深色剪影转淡金花影融入纸底 */
+  filter:blur(5px) sepia(.32) saturate(.55) brightness(1.22) contrast(.9);
+  opacity:.92;
+}
+
+/* 页面：浅香草雾纸底，明亮清晰 */
+body {
+  background-color:var(--parchment-hi);
+  background-image:
+    radial-gradient(ellipse 900px 620px at 84% -8%, rgba(206,162,87,.17), transparent 68%),
+    radial-gradient(ellipse 760px 560px at -6% 102%, rgba(185,44,44,.07), transparent 70%),
+    radial-gradient(ellipse 620px 480px at 98% 88%, rgba(108,26,33,.06), transparent 72%),
+    linear-gradient(180deg, #fdfaf1 0%, #faf5e8 56%, #f3ecd9 100%);
+  background-size:auto, auto, auto, auto;
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-feature-settings:"kern" 1, "liga" 1;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+/* 颗粒 + 暖暗角：纸本触感，边缘光 */
+body::after {
+  content:"";
+  position:fixed; inset:0; z-index:60; pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 132% 120% at 50% 44%, transparent 65%, rgba(90,40,28,.1) 100%),
+    url('noise.svg');
+  background-size:auto, 160px 160px;
+  opacity:.26;
+}
+
+/* ---------- 左侧导航：深酒红磨砂 + 浅金字 + 金描线书脊 ---------- */
+.rail {
+  color:#f5ead9;
+  background:
+    radial-gradient(ellipse 280px 440px at 0% 10%, rgba(185,44,44,.22), transparent 72%),
+    radial-gradient(ellipse 240px 380px at 100% 90%, rgba(206,162,87,.16), transparent 74%),
+    linear-gradient(180deg, rgba(80,22,26,.96), rgba(48,14,17,.95));
+  -webkit-backdrop-filter:blur(18px) saturate(1.12); backdrop-filter:blur(18px) saturate(1.12);
+  box-shadow:inset 1px 0 rgba(255,240,210,.08), inset -1px 0 rgba(0,0,0,.2), 1px 0 0 var(--rule-gold), 10px 0 32px rgba(60,20,18,.28);
+}
+.brand-mark {
+  background:rgba(206,162,87,.1);
+  border-color:rgba(206,162,87,.6);
+  color:#e8c887;
+  box-shadow:inset 0 1px rgba(255,240,210,.16);
+}
+.brand { color:#f7edda; letter-spacing:0; font-weight:700; font-family:var(--font-serif); }
+.rail-label { color:#e0bd77; letter-spacing:.28em; font-weight:700; }
+.rail-toggle {
+  background:rgba(206,162,87,.07);
+  border-color:rgba(206,162,87,.45);
+  color:#f5ead9;
+}
+.rail-toggle:hover { background:rgba(206,162,87,.18); }
+.nav a { color:#e3d2c0; }
+.nav a.active {
+  background:linear-gradient(90deg, rgba(206,162,87,.22), rgba(185,44,44,.1));
+  border-color:rgba(206,162,87,.52);
+  box-shadow:inset 3px 0 var(--gold), inset 0 1px rgba(255,240,210,.1);
+  color:#fff;
+  font-weight:600;
+}
+.nav a:hover:not(.active) { background:rgba(206,162,87,.12); color:#fff; }
+.nav-dot { color:var(--gold); }
+.rail-note { color:#cbb9a6; border-color:rgba(206,162,87,.34); }
+.rail-toggle:focus-visible, .nav a:focus-visible { outline-color:var(--gold); }
+html[data-sidebar="collapsed"] .nav a:hover::after,
+html[data-sidebar="collapsed"] .nav a:focus-visible::after {
+  background:rgba(72,20,22,.98); color:#f7edda;
+  border:1px solid rgba(206,162,87,.52);
+  box-shadow:0 8px 26px rgba(50,14,16,.44);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+
+/* ---------- 顶栏：薄奶油雾 + 发丝金底线 ---------- */
+.top {
+  background:linear-gradient(180deg, rgba(253,250,242,.95), rgba(248,242,228,.91));
+  -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+  border-color:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px #fff, 0 1px 0 var(--rule), 0 6px 18px rgba(90,40,28,.06);
+}
+.crumb { color:var(--muted-2); letter-spacing:.04em; }
+.crumb b { color:var(--dusk); }
+.crumb-link { color:var(--gold-deep); text-decoration:none; cursor:pointer; }
+.crumb-link:hover { color:#8a5f1e; }
+.crumb-link:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:3px; }
+.crumb-separator { color:var(--muted-2); padding:0 .5em; }
+.account { letter-spacing:.24em; color:var(--smoke); font-weight:600; }
+.study-badge { border-color:var(--rule-gold); background:rgba(206,162,87,.18); color:#8a5f1e; letter-spacing:.12em; }
+.dot { background:var(--dusk-2); box-shadow:0 0 0 3px rgba(185,44,44,.18); }
+.menu-toggle { border-color:var(--rule-strong); background:rgba(108,26,33,.05); color:var(--dusk); }
+.drawer-close { color:var(--muted); }
+.nav-backdrop { background:rgba(48,14,17,.34); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+
+/* ---------- 主标题区：酒红墨色 + 舒展字距 + 奶油金眉标 ---------- */
+.content > .eyebrow { color:var(--gold-deep); letter-spacing:.34em; font-weight:700; }
+.content > .eyebrow span { color:var(--muted-2); letter-spacing:.22em; }
+h1 {
+  color:var(--dusk);
+  font-family:var(--font-serif);
+  font-weight:600;
+  letter-spacing:.06em;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.title-mark { color:var(--dusk-2); text-shadow:0 1px 0 rgba(255,255,255,.8); }
+.lead { color:var(--muted); line-height:1.9; letter-spacing:.02em; }
+
+/* ---------- 筛选面板：奶油纸卡 + 金描线边界，浅亮清晰 ---------- */
+.filters {
+  border-color:rgba(206,162,87,.42);
+  border-radius:10px;
+  background:
+    radial-gradient(ellipse 300px 320px at 0% 0%, rgba(206,162,87,.16), transparent 70%),
+    linear-gradient(180deg, rgba(255,252,244,.97), rgba(247,240,226,.95));
+  -webkit-backdrop-filter:blur(16px) saturate(1.1); backdrop-filter:blur(16px) saturate(1.1);
+  box-shadow:0 0 0 1px var(--rule-gold), 0 16px 40px rgba(90,40,28,.12), inset 0 1px rgba(255,255,255,.9);
+}
+.filters > summary {
+  color:var(--dusk);
+  background:linear-gradient(180deg, rgba(206,162,87,.16), rgba(255,252,244,0));
+  border-bottom:1px solid rgba(206,162,87,.4);
+}
+.filters > summary .filter-trigger-icon { color:var(--gold-deep); }
+.filters > summary .summary-note { color:var(--muted); }
+.filters > summary .compact-filter-count { background:var(--dusk); color:#fff; }
+.filters .filter-body { border-color:rgba(206,162,87,.34); }
+.selected-tray { background:rgba(206,162,87,.08); border-color:rgba(206,162,87,.38); }
+.selected-tray-title { color:var(--dusk); }
+.selected-tray-title span { background:rgba(108,26,33,.1); color:var(--dusk); }
+.selected-tray .token { background:rgba(255,255,255,.7); border-color:rgba(206,162,87,.5); color:var(--dusk); }
+.selected-tray .token:hover { background:rgba(206,162,87,.16); border-color:var(--gold-deep); }
+.selected-empty { color:var(--muted); }
+#filterGroups { scrollbar-color:rgba(206,162,87,.6) transparent; }
+#filterGroups::-webkit-scrollbar-thumb { background:rgba(206,162,87,.55); }
+#filterGroups:focus-visible { outline-color:var(--gold-deep); }
+.filter-tools { border-color:rgba(206,162,87,.36); background:rgba(255,255,255,.4); }
+.filters .filter-name { color:var(--dusk); font-weight:600; letter-spacing:.02em; }
+.filters .filter-name small { color:var(--muted); }
+.filters .filter-name:hover { background:rgba(206,162,87,.14); color:var(--dusk); }
+.filters .filter-group.has-selection > .filter-name { color:var(--dusk-2); }
+.filters .filter-group.has-selection > .filter-name:hover { color:var(--dusk); }
+.filters .filter-name::before { box-shadow:inset 0 0 0 1px rgba(206,162,87,.5), inset 0 1px rgba(255,255,255,.7); }
+.filter-count { color:var(--dusk-2); font-weight:600; }
+.filter-group[open] { border-color:rgba(206,162,87,.4); }
+#filterGroups > .filter-group + .filter-group { border-color:rgba(206,162,87,.34); }
+.filters .option { color:var(--ink-soft); }
+.filters .option:hover { background:rgba(206,162,87,.16); color:var(--dusk); }
+.filters .option.selected { color:var(--dusk); font-weight:700; }
+.filters .option.selected .age-range { color:var(--dusk-2); }
+.filters .option-check { background:var(--dusk); color:#fff; }
+.filters .parent-option { color:var(--dusk); }
+.filters .parent-option.has-selected-child .option-check { background:var(--dusk-2); color:#fff; }
+.filters .branch-toggle { color:var(--muted); }
+.filters .branch-toggle:hover { background:rgba(206,162,87,.16); color:var(--dusk); }
+.filters .vibe-children { border-color:transparent; border-left-color:rgba(206,162,87,.6); }
+.filters .age-range { color:var(--muted); }
+.filters .text-btn { color:var(--gold-deep); }
+/* 选中片：金箔边光 */
+.filters :focus-visible { outline-color:var(--gold-deep); }
+.filters .option:focus-visible,
+.filters .branch-toggle:focus-visible,
+.filters .filter-name:focus-visible,
+.filters .parent-option.has-selected-child:focus-visible { outline:2px solid var(--gold-deep); outline-offset:2px; }
+#filterGroups:focus-visible { outline-color:var(--gold-deep); }
+.filters .parent-option::before,
+.filters .parent-option.has-selected-child::before {
+  box-shadow:inset 0 0 0 1px rgba(206,162,87,.5), inset 2px 0 var(--dusk-2);
+}
+.filters .options .option::before,
+.filters .vibe-children .option::before,
+.filters .option.selected::before {
+  background:var(--select-leaf, linear-gradient(180deg, rgba(255,255,255,.7), rgba(206,162,87,.14)));
+  box-shadow:inset 0 0 0 1px rgba(206,162,87,.48), inset 0 1px rgba(255,255,255,.7);
+}
+.filters .options .option.selected,
+.filters .vibe-children .option.selected { background:rgba(206,162,87,.14); border-color:transparent; box-shadow:inset 0 0 0 1px rgba(206,162,87,.5); color:var(--dusk); }
+.filters .options .option.selected .option-check,
+.filters .vibe-children .option.selected .option-check { background:var(--dusk); color:#fff; }
+
+/* ---------- 欢迎 / 空状态：奶油纸卡 + 淡金网点 + 酒红角标 ---------- */
+.gallery-placeholder {
+  border-color:rgba(206,162,87,.4);
+  border-radius:10px;
+  background:
+    radial-gradient(circle, rgba(206,162,87,.12) 1px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 42%, rgba(255,253,247,.98), rgba(248,242,228,.94) 58%, rgba(240,231,211,.86) 100%);
+  background-size:26px 26px, auto;
+  box-shadow:0 0 0 1px var(--rule), 0 18px 44px rgba(90,40,28,.1), var(--glass-edge), inset 0 0 0 1px var(--rule-gold);
+  -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+}
+.gallery-placeholder::before,.gallery-placeholder::after { border-color:var(--gold-deep); opacity:.85; }
+.gallery-placeholder img { filter:sepia(.14) saturate(.92) contrast(1.03); }
+.casting-welcome-face { color:var(--gold-deep); letter-spacing:.1em; }
+.casting-start h2 { color:var(--dusk); font-family:var(--font-serif); font-weight:600; letter-spacing:.05em; text-shadow:0 1px 0 rgba(255,255,255,.8); }
+.casting-start-button {
+  background:var(--dusk);
+  border-color:var(--gold-deep);
+  box-shadow:0 6px 18px var(--halo), inset 0 1px rgba(255,240,210,.16);
+  color:#fff; letter-spacing:.12em; font-weight:600;
+}
+.casting-start-button:hover {
+  background:var(--dusk-2);
+  box-shadow:0 10px 24px var(--halo), 0 0 0 1px var(--gold);
+}
+.casting-start-button:focus-visible { outline-color:var(--gold-deep); }
+
+/* ---------- 图库标题 / 结果头：奶油玻璃条 + 酒红计数 ---------- */
+.results > .gallery-heading {
+  background:linear-gradient(180deg, rgba(255,252,244,.95), rgba(247,240,226,.9));
+  -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+  border-color:rgba(206,162,87,.4);
+  border-radius:8px;
+  box-shadow:0 0 0 1px var(--rule), 0 8px 22px rgba(90,40,28,.07), var(--glass-edge);
+}
+.results > .gallery-heading:hover { border-color:var(--rule-gold); }
+.gallery-heading-title { color:var(--dusk); font-weight:600; letter-spacing:.02em; }
+.gallery-heading-icon { color:var(--gold-deep); }
+.gallery-heading-icon svg { color:var(--gold-deep); }
+.gallery-total { color:#fff; background:var(--dusk); border-color:var(--gold-deep); }
+.gallery-total #count { color:#fff; }
+.gallery-idle { color:var(--muted); letter-spacing:.06em; }
+.gallery-toggle { color:var(--dusk); }
+.results > .gallery-heading { border-top-color:var(--rule-gold); border-bottom-color:var(--rule); }
+.results-head p { color:var(--muted); }
+
+/* ---------- 素材卡片：奶油目录卡 + 金描线，图片置于沙米衬底 ---------- */
+.card-body { border-color:var(--rule); }
+.card h3 { color:var(--dusk); font-family:var(--font-serif); letter-spacing:.03em; font-weight:600; }
+.card h3::after { border-color:var(--rule); color:var(--gold-deep); }
+.more-btn { border-color:var(--rule-gold); color:var(--dusk); background:rgba(255,252,244,.9); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); letter-spacing:.06em; }
+.more-btn:hover { background:rgba(206,162,87,.16); box-shadow:0 4px 14px var(--halo-gold); border-color:var(--gold-deep); }
+.empty { background:linear-gradient(180deg, rgba(255,253,247,.94), rgba(247,240,226,.86)); border-color:var(--rule-gold); border-radius:10px; box-shadow:0 0 0 1px var(--rule), var(--glass-edge); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); }
+.empty h3 { color:var(--dusk); font-family:var(--font-serif); font-weight:600; }
+.empty p { color:var(--muted); }
+.footer-note { color:var(--muted); }
+.prototype-note { color:var(--muted); }
+.prototype-note { border-color:var(--rule); }
+.prototype-note summary { color:var(--smoke); font-weight:600; }
+
+/* ---------- 详情弹窗：奶油面板 + 暖褐玻璃遮罩 ---------- */
+dialog {
+  border-color:rgba(206,162,87,.5);
+  border-radius:10px;
+  background:linear-gradient(180deg, rgba(255,252,244,.99), rgba(246,239,224,.99));
+  -webkit-backdrop-filter:blur(16px) saturate(1.08); backdrop-filter:blur(16px) saturate(1.08);
+  box-shadow:0 0 0 1px var(--rule), 0 30px 80px rgba(60,20,18,.34), var(--glass-edge);
+}
+dialog::backdrop { background:rgba(48,18,14,.46); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.detail-visual { background:rgba(240,232,214,.86); box-shadow:inset 0 0 0 1px var(--rule); }
+.detail-visual svg, .detail-visual img { filter:sepia(.12) saturate(.92) contrast(1.03); }
+.detail-top .eyebrow { color:var(--gold-deep); letter-spacing:.3em; font-weight:700; }
+.detail h2 { color:var(--dusk); font-family:var(--font-serif); letter-spacing:.02em; font-weight:700; }
+.detail h4 { color:var(--gold-deep); letter-spacing:.22em; font-weight:700; }
+.detail p { color:var(--ink-soft); }
+.detail .tag { background:rgba(206,162,87,.14); border-color:var(--rule-gold); color:var(--dusk); }
+.close { background:rgba(108,26,33,.07); color:var(--dusk); }
+.close:hover { background:rgba(185,44,44,.16); }
+.detail-source { color:var(--muted); }
+
+/* ---------- 统一焦点环：金描线 ---------- */
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline-color:var(--gold-deep);
+  outline-offset:3px;
+}
+
+/* ---------- 上传入库：按钮 + 深酒红磨砂弹窗 ---------- */
+.ingest-open {
+  border-color:var(--rule-gold);
+  background:rgba(206,162,87,.12); color:var(--dusk);
+  box-shadow:var(--glass-top);
+}
+.ingest-open:hover { background:rgba(206,162,87,.24); border-color:var(--gold-deep); }
+.ingest-badge { background:var(--dusk); color:#fff; }
+.ingest-dialog {
+  border-color:rgba(206,162,87,.5);
+  background:linear-gradient(180deg, rgba(80,22,26,.98), rgba(46,14,17,.98));
+  color:#f2e6d6;
+  -webkit-backdrop-filter:blur(16px) saturate(1.08);backdrop-filter:blur(16px) saturate(1.08);
+  box-shadow:0 30px 80px rgba(40,10,12,.46), inset 0 1px rgba(255,240,210,.12), inset 2px 0 var(--gold);
+}
+.ingest-dialog::backdrop { background:rgba(30,10,10,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+.ingest-head { border-bottom-color:rgba(206,162,87,.36); }
+.ingest-eyebrow { color:#e8c887; letter-spacing:.26em; }
+.ingest-head h2 { color:#fbf1df; font-family:var(--font-serif); letter-spacing:.05em; }
+.ingest-close { color:#e3d2c0; }
+.ingest-close:hover { color:var(--gold); }
+.ingest-tip { color:#d3c3b0; }
+.ingest-drop {
+  border-color:rgba(206,162,87,.55);
+  background:rgba(255,240,210,.05);color:#f2e6d6;
+}
+.ingest-drop:hover,.ingest-drop.over { background:rgba(206,162,87,.16);border-color:var(--gold); }
+.ingest-drop svg { color:var(--gold); }
+.ingest-drop small { color:#bdae9b; }
+.ingest-section-title { color:#e8c887; }
+.ingest-empty { color:#bdae9b; }
+.ing-item { border-color:rgba(206,162,87,.24);background:rgba(255,240,210,.05); }
+.ing-thumb { background:#e6dcc6; border-color:rgba(206,162,87,.4); }
+.ing-name { color:#fbf1df; }
+.ing-summary { color:#cbb9a6; }
+.ing-title { border-color:rgba(255,240,210,.18);background:rgba(0,0,0,.22);color:#fbf1df; }
+.ing-title:focus { outline-color:var(--gold); }
+.ing-usage { border-color:rgba(255,240,210,.18);background:rgba(0,0,0,.22);color:#fbf1df; }
+.ing-usage::placeholder { color:#b49f88; }
+.ing-usage:focus { outline-color:var(--gold); }
+.ing-usage-label { color:var(--gold); }
+.ing-tagname { color:#cbb9a6; }
+.ing-chip { border-color:rgba(255,240,210,.18);background:rgba(255,240,210,.06);color:#e3d2c0; }
+.ing-chip:hover { border-color:rgba(206,162,87,.6);color:#fff; }
+.ing-chip.on { background:rgba(206,162,87,.24);border-color:var(--gold);color:#f4dfa4; }
+.ing-chip:focus-visible { outline-color:var(--gold); }
+.ing-remove { border-color:rgba(255,240,210,.2);color:#cbb9a6; }
+.ing-remove:hover { border-color:var(--gold);color:#f4dfa4; }
+.ingest-foot { border-top-color:rgba(206,162,87,.36); }
+.ingest-status { color:#cbb9a6; }
+.ingest-clear { border-color:rgba(255,240,210,.22);color:#e3d2c0; }
+.ingest-clear:hover { border-color:var(--gold);color:#fff; }
+.ingest-save { border-color:var(--gold);background:var(--gold);color:#4a140f; }
+.ingest-save:hover { background:#dcb066; }
+
+.ingested-photo { display:block;width:100%;height:100%;object-fit:cover; }
+
+/* ---------- 导航即将上线灰态 / toast（保留，暖调） ---------- */
+.nav a.nav-soon { color:#b3a08d; }
+.nav a.nav-soon .nav-icon { opacity:.6; }
+.nav a.nav-soon:hover:not(.active) { background:transparent;color:#b3a08d; }
+.nav-soon-tag { color:#e0bd77;background:rgba(206,162,87,.16);border-color:rgba(206,162,87,.4); }
+.soon-toast {
+  color:#fbf1df;
+  background:linear-gradient(180deg, rgba(80,22,26,.98), rgba(46,14,17,.98));
+  border-color:rgba(206,162,87,.55);
+  box-shadow:0 14px 34px rgba(40,10,12,.44), inset 0 1px rgba(255,240,210,.12);
+}
+.soon-toast b { color:#f0cf8a; }
+
+/* ---------- 呼吸感：清晰的区块边界与留白 ---------- */
+/* 卡片：金发丝边 + 柔和分层阴影，元素各自成形 */
+.card, .masonry-column .card {
+  border-color:rgba(206,162,87,.42);
+  border-radius:10px;
+  background:linear-gradient(180deg, rgba(255,253,247,.98), rgba(247,240,226,.94));
+  box-shadow:0 0 0 1px var(--rule), 0 10px 26px rgba(90,40,28,.1), var(--glass-top), inset 0 0 0 1px rgba(206,162,87,.18);
+}
+.card:hover, .card:focus-visible {
+  border-color:var(--rule-gold);
+  box-shadow:0 0 0 1px var(--rule-gold), 0 16px 36px rgba(90,40,28,.16), 0 0 0 3px var(--halo-gold), var(--glass-top);
+}
+.grid .card .visual { background:rgba(240,232,214,.88); box-shadow:inset 0 0 0 1px var(--rule); }
+.grid .visual svg, .grid .visual img { filter:sepia(.36) saturate(.82) brightness(1.02) contrast(1.02); }
+.card:hover .visual svg, .card:hover .visual img { filter:sepia(.28) saturate(.9) brightness(1.03) contrast(1.03); }
+.visual::after { background:linear-gradient(180deg,transparent 82%,rgba(108,26,33,.14)); }
+.card h3 { color:var(--dusk); }
+.card .tag { background:rgba(206,162,87,.14); border-color:rgba(206,162,87,.34); color:var(--dusk); }
+.more-btn { border-color:var(--rule-gold); color:var(--dusk); }
+.more-btn:hover { box-shadow:0 4px 14px var(--halo-gold); }
+.empty { background:linear-gradient(180deg, rgba(255,253,247,.94), rgba(247,240,226,.86)); border-color:var(--rule-gold); box-shadow:0 0 0 1px var(--rule), var(--glass-edge); }
+.empty h3 { color:var(--dusk); }
+.empty p { color:var(--muted); }
+.footer-note { color:var(--muted); }
+.prototype-note summary { color:var(--smoke); }
+
+/* ---------- 覆盖 polish.css 的高优先级 [open] 规则（浅亮展开态） ---------- */
+.filters[open] {
+  background:
+    radial-gradient(ellipse 280px 400px at 100% 0%, rgba(206,162,87,.18), transparent 72%),
+    radial-gradient(ellipse 240px 360px at 0% 100%, rgba(185,44,44,.06), transparent 74%),
+    linear-gradient(180deg, rgba(255,252,244,.98), rgba(246,239,224,.96));
+  box-shadow:0 0 0 1px var(--rule-gold), 0 18px 44px rgba(90,40,28,.14), inset 0 1px rgba(255,255,255,.9);
+}
+/* 选中态变量：覆盖 refinement 的绿色与 polish 的石青，改酒红金 */
+.filters, .filters[open] {
+  --select-ink:#6c1a21;
+  --select-edge:rgba(206,162,87,.6);
+  --select-accent:#b0812f;
+  --select-top:rgba(206,162,87,.18);
+  --select-parent:rgba(206,162,87,.16);
+  --select-leaf:linear-gradient(180deg, rgba(255,255,255,.7), rgba(206,162,87,.18));
+}
+.filters .filter-group.has-selection > .filter-name::before { background:var(--select-top); box-shadow:inset 0 0 0 1px rgba(206,162,87,.6), inset 0 1px rgba(255,255,255,.8); }
+.filters .filter-group.has-selection > .filter-name .filter-count { background:var(--dusk); color:#fff; }
+.filters .parent-option::before,
+.filters .parent-option.has-selected-child::before { background:var(--select-parent); box-shadow:inset 0 0 0 1px rgba(206,162,87,.6), inset 2px 0 var(--dusk-2); }
+.filters .parent-option.selected,
+.filters .parent-option.has-selected-child { color:var(--dusk); }
+.filters .parent-option.has-selected-child .option-check { background:var(--dusk-2); color:#fff; }
+.filters[open] > summary { border-color:rgba(206,162,87,.5); background:rgba(206,162,87,.14); }
+.filters .filter-name::before { box-shadow:inset 0 0 0 1px rgba(206,162,87,.5), inset 0 1px rgba(255,255,255,.8); }
+.filter-group[open] { border-color:rgba(206,162,87,.42); }
+#filterGroups > .filter-group + .filter-group { border-color:rgba(206,162,87,.36); }
+.filters .options .option::before,
+.filters .vibe-children .option::before,
+.filters .option.selected::before {
+  background:linear-gradient(180deg, rgba(255,255,255,.7), rgba(206,162,87,.16));
+  box-shadow:inset 0 0 0 1px rgba(206,162,87,.5), inset 0 1px rgba(255,255,255,.8);
+}
+.filters .options .option.selected .option-check,
+.filters .vibe-children .option.selected .option-check { background:var(--dusk); color:#fff; }
+
+/* ---------- 留白：对齐选角板块的紧凑节奏，只改间距不改布局 ---------- */
+.content { padding-top:43px; }
+h1 { margin-top:12px; margin-bottom:12px; }
+.lead { margin-bottom:29px; line-height:1.95; }
+.layout { margin-top:18px; }
+.card-body { padding-top:18px; padding-bottom:20px; }
+.card h3 { letter-spacing:.035em; }
+.results-body { padding-top:24px; padding-bottom:24px; }
+.filter-body { padding-top:12px; padding-bottom:24px; }
+
+@media (max-width:560px){
+  .content { padding-top:24px; }
+  .layout { margin-top:18px; }
+  .lead { margin-bottom:29px; }
+}
+
+/* ============================================================
+   右侧筛选侧栏 · 深酒红磨砂（DARK FROSTED FILTER RAIL）
+   ------------------------------------------------------------
+   把折叠竖条与展开面板统一改为深酒红磨砂 + 金描线 + 浅金字，
+   与左侧导航呼应；仅覆盖 .filters 视觉，不动结构 / 位置 / 行为。
+   放在文件末尾，覆盖上方所有浅色筛选规则。
+   ============================================================ */
+.filters {
+  color:#f3e7d3;
+  /* 与左侧导航 .rail 完全一致的深酒红磨砂，白天不刺眼、不比导航更深 */
+  background:
+    radial-gradient(ellipse 280px 440px at 0% 10%, rgba(185,44,44,.22), transparent 72%),
+    radial-gradient(ellipse 240px 380px at 100% 90%, rgba(206,162,87,.16), transparent 74%),
+    linear-gradient(180deg, rgba(80,22,26,.96), rgba(48,14,17,.95));
+  -webkit-backdrop-filter:blur(18px) saturate(1.12); backdrop-filter:blur(18px) saturate(1.12);
+  border-color:rgba(206,162,87,.55);
+  box-shadow:inset 1px 0 rgba(255,240,210,.08), inset -1px 0 rgba(0,0,0,.2), 1px 0 0 var(--rule-gold), 10px 0 32px rgba(60,20,18,.28);
+}
+.filters > summary { color:#f6ebd7; }
+.filters > summary .filter-trigger-icon { color:#e8c887; }
+.filters > summary .filter-trigger-label { color:#f6ebd7; letter-spacing:.16em; font-weight:600; }
+.filters > summary .summary-note { color:#d3b878; }
+.filters > summary .compact-filter-count { background:#d8b46a; color:#3a1014; box-shadow:inset 0 1px rgba(255,240,210,.35); }
+.filters > summary:hover { background:rgba(206,162,87,.1); }
+.filters[open] {
+  background:
+    radial-gradient(ellipse 280px 440px at 0% 10%, rgba(185,44,44,.22), transparent 72%),
+    radial-gradient(ellipse 240px 380px at 100% 90%, rgba(206,162,87,.16), transparent 74%),
+    linear-gradient(180deg, rgba(80,22,26,.96), rgba(48,14,17,.95));
+  box-shadow:inset 1px 0 rgba(255,240,210,.08), inset -1px 0 rgba(0,0,0,.2), 1px 0 0 var(--rule-gold), 12px 0 34px rgba(60,20,18,.3);
+}
+.filters[open] > summary { color:#f6ebd7; border-color:rgba(206,162,87,.45); background:linear-gradient(180deg, rgba(206,162,87,.18), transparent); }
+.filters .filter-body { border-color:rgba(206,162,87,.32); }
+
+/* 已选托盘 */
+.selected-tray { background:rgba(255,240,210,.05); border-color:rgba(206,162,87,.36); }
+.selected-tray-title { color:#f0dcb8; }
+.selected-tray-title span { background:rgba(206,162,87,.22); color:#f6dfa4; }
+.selected-tray .token { background:rgba(206,162,87,.16); border-color:rgba(206,162,87,.5); color:#f6dfa4; }
+.selected-tray .token:hover { background:rgba(206,162,87,.3); border-color:#d8b46a; }
+.selected-empty { color:#b99f7a; }
+.filter-tools { border-color:rgba(206,162,87,.3); background:rgba(0,0,0,.14); }
+
+/* 分组标题与计数 */
+.filters .filter-name { color:#f2dfbe; font-weight:600; letter-spacing:.02em; }
+.filters .filter-name small { color:#c9ad82; }
+.filters .filter-name:hover { background:rgba(206,162,87,.16); color:#fff; }
+.filters .filter-name::before { background:rgba(255,240,210,.05); box-shadow:inset 0 0 0 1px rgba(206,162,87,.42), inset 0 1px rgba(255,240,210,.1); }
+.filters .filter-group.has-selection > .filter-name { color:#f6dfa4; }
+.filters .filter-group.has-selection > .filter-name:hover { color:#fff; }
+.filters .filter-group.has-selection > .filter-name::before { background:rgba(206,162,87,.16); box-shadow:inset 0 0 0 1px rgba(216,180,106,.55); }
+.filters .filter-group.has-selection > .filter-name .filter-count { background:#d8b46a; color:#3a1014; }
+.filter-count { color:#e8c887; font-weight:600; }
+.filter-group[open] { border-color:rgba(206,162,87,.34); }
+#filterGroups > .filter-group + .filter-group { border-color:rgba(206,162,87,.26); }
+
+/* 选项 / 复选标记 */
+.filters .option { color:#e8d8c2; }
+.filters .option:hover { background:rgba(206,162,87,.16); color:#fff; }
+.filters .option.selected { color:#f6dfa4; font-weight:700; }
+.filters .option.selected .age-range { color:#d3b878; }
+.filters .option-check { background:rgba(206,162,87,.2); color:#e8c887; }
+.filters .option.selected .option-check,
+.filters .vibe-children .option.selected .option-check { background:#d8b46a; color:#3a1014; }
+.filters .parent-option { color:#f0dcb8; }
+.filters .parent-option.selected,
+.filters .parent-option.has-selected-child { color:#f6dfa4; }
+.filters .parent-option.has-selected-child .option-check { background:#c9a45e; color:#3a1014; }
+.filters .branch-toggle { color:#c9ad82; }
+.filters .branch-toggle:hover { background:rgba(206,162,87,.16); color:#fff; }
+.filters .vibe-children { border-left-color:rgba(206,162,87,.55); }
+.filters .age-range { color:#c2a882; }
+.filters .text-btn { color:#e8c887; }
+
+/* 选中片：深底金边 */
+.filters .options .option::before,
+.filters .vibe-children .option::before,
+.filters .option.selected::before {
+  background:rgba(255,240,210,.05);
+  box-shadow:inset 0 0 0 1px rgba(206,162,87,.34);
+}
+.filters .options .option.selected,
+.filters .vibe-children .option.selected {
+  background:rgba(206,162,87,.24); border-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(216,180,106,.7); color:#f6dfa4;
+}
+.filters .parent-option::before,
+.filters .parent-option.has-selected-child::before {
+  background:rgba(255,240,210,.05);
+  box-shadow:inset 0 0 0 1px rgba(206,162,87,.42), inset 2px 0 #d8b46a;
+}
+
+/* 滚动条 / 焦点环 */
+#filterGroups { scrollbar-color:rgba(206,162,87,.6) transparent; }
+#filterGroups::-webkit-scrollbar-thumb { background:rgba(206,162,87,.55); }
+.filters :focus-visible { outline-color:#e8c887; }
+.filters .option:focus-visible,
+.filters .branch-toggle:focus-visible,
+.filters .filter-name:focus-visible,
+.filters .parent-option.has-selected-child:focus-visible { outline:2px solid #e8c887; outline-offset:2px; }
+#filterGroups:focus-visible { outline-color:#e8c887; }
+
+/* 选中态变量：深色版，杜绝浅底绿/石青残留 */
+.filters, .filters[open] {
+  --select-ink:#f6dfa4;
+  --select-edge:rgba(216,180,106,.7);
+  --select-accent:#d8b46a;
+  --select-top:rgba(206,162,87,.2);
+  --select-parent:rgba(206,162,87,.16);
+  --select-leaf:rgba(255,240,210,.05);
+}
+
+/* ============================================================
+   侧栏可读性增强 · 左右统一提亮（LEGIBILITY FINISH）
+   ------------------------------------------------------------
+   两侧深酒红磨砂底色温和提亮一档，保持磨砂质感与夜间氛围；
+   重点把偏暗偏黄的辅助文字提到奶白 / 浅金，增强白天对比度；
+   仅覆盖颜色 / 字重 / 字距等视觉属性，不动结构 / 位置 / 行为。
+   放在末尾统一压过上方所有定义，两侧侧栏色值始终一致。
+   ============================================================ */
+
+/* --- 底色：两侧统一提亮一档（深酒红磨砂，不刺眼） --- */
+.rail, .filters, .filters[open] {
+  background:
+    radial-gradient(ellipse 280px 440px at 0% 10%, rgba(196,58,58,.2), transparent 72%),
+    radial-gradient(ellipse 240px 380px at 100% 90%, rgba(214,170,95,.18), transparent 74%),
+    linear-gradient(180deg, rgba(104,38,42,.95), rgba(70,24,28,.95));
+}
+
+/* --- 左侧导航文字：提亮到奶白 / 浅金 --- */
+.rail { color:#fbf1e2; }
+.rail-label { color:#f2d99a; letter-spacing:.3em; }
+.brand { color:#fff7e8; }
+.rail-toggle { color:#fbf1e2; }
+.nav a { color:#f5e9d6; font-weight:500; letter-spacing:.02em; }
+.nav a.active { color:#fffaf0; }
+.nav a:hover:not(.active) { color:#fffaf0; }
+.rail-note { color:#e4d2bb; }
+html[data-sidebar="collapsed"] .nav a:hover::after,
+html[data-sidebar="collapsed"] .nav a:focus-visible::after { background:rgba(96,34,38,.98); color:#fff7e8; }
+
+/* --- 右侧筛选栏文字：提亮辅助色，加实字重 --- */
+.filters, .filters[open] { color:#fbf1e2; }
+.filters > summary,
+.filters > summary .filter-trigger-label { color:#fff7e8; font-weight:700; letter-spacing:.2em; }
+.filters > summary .filter-trigger-icon { color:#f2d99a; }
+.filters > summary .summary-note { color:#eed7a6; font-weight:500; }
+.filters .filter-name { color:#fbeacb; font-weight:700; }
+.filters .filter-name small { color:#ddc79f; font-weight:500; }
+.filters .filter-name:hover { color:#fffaf0; }
+.filter-count { color:#f2d99a; font-weight:700; }
+.filters .option { color:#f3e7d3; font-weight:500; }
+.filters .option:hover { color:#fffaf0; }
+.filters .option.selected { color:#ffe9ae; font-weight:700; }
+.filters .option.selected .age-range { color:#f2d99a; }
+.filters .parent-option,
+.filters .parent-option.selected,
+.filters .parent-option.has-selected-child { color:#fff0d2; }
+.filters .branch-toggle { color:#ddc79f; font-weight:500; }
+.filters .branch-toggle:hover { color:#fffaf0; }
+.filters .age-range { color:#ddc79f; }
+.filters .text-btn { color:#f2d99a; font-weight:600; }
+.selected-tray-title { color:#fff0d2; }
+.selected-empty { color:#d8c1a0; }
+.filters > summary .compact-filter-count { background:#e6c37a; color:#3a1014; }
+.filters .option-check,
+.filters .parent-option.has-selected-child .option-check { color:#3a1014; }
+
+/* ============================================================
+   侧栏文字 · 冷暖分离（COOL-WARM SEPARATION）
+   ------------------------------------------------------------
+   正文与辅助文字由暖金白改为中性冷白，与酒红底形成冷暖对比，
+   解决"字和底色糊在一起、看着费劲"；金色仅保留作强调色。
+   加极淡深色文字投影让字浮起（halo 手法，去 AI 味）。
+   只改颜色 / 字重 / 文字阴影，不动结构 / 位置 / 行为。
+   ============================================================ */
+
+/* --- 正文：中性冷白（去黄），与酒红底拉开色相 --- */
+.rail, .filters, .filters[open] { color:#f4f2ed; }
+.nav a,
+.filters .option,
+.filters .parent-option,
+.filters .parent-option.selected,
+.filters .parent-option.has-selected-child,
+.filters .filter-name,
+.selected-tray-title,
+.filters > summary .filter-trigger-label,
+.rail-toggle { color:#f4f2ed; }
+
+/* --- 辅助小字：中性灰白（明显去黄，比暖褐更清晰） --- */
+.filters > summary .summary-note,
+.filters .filter-name small,
+.filters .branch-toggle,
+.filters .age-range,
+.filters .selected-empty,
+.rail-note { color:#d5d2cb; font-weight:500; }
+
+/* --- 标题/ branding：冷白偏亮，加宽字距 --- */
+.brand { color:#faf8f3; }
+.filters > summary,
+.filters > summary .filter-trigger-label { color:#faf8f3; font-weight:700; letter-spacing:.22em; }
+.rail-label { color:#ece9e1; letter-spacing:.32em; }
+
+/* --- 金色仅作强调：图标 / 计数 / 选中 / 可点按钮 --- */
+.filters > summary .filter-trigger-icon,
+.filters .text-btn,
+.filter-count { color:#f4d998; }
+.filters .option.selected { color:#ffe6a8; }
+.filters .option.selected .age-range { color:#f4d998; }
+
+/* --- 文字投影：极淡深 halo，让字从磨砂底浮起 --- */
+.rail, .rail-label, .nav a, .rail-note, .brand,
+.filters, .filters[open],
+.filters > summary, .filters > summary span,
+.filters .filter-name, .filters .filter-name small,
+.filters .option, .filters .parent-option, .filters .branch-toggle,
+.filters .age-range, .filters .text-btn,
+.selected-tray-title, .selected-empty {
+  text-shadow:0 1px 2px rgba(38,8,12,.5);
+}

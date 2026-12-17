@@ -1,0 +1,31 @@
+/* ============================================================
+   gallery-theme.css — 人设图库专属视觉覆盖层 · 石青鎏金
+   ------------------------------------------------------------
+   仅在 index.html 于 polish.css 之后引入，只作用于人设图库。
+   删除该 <link> 即完全还原，其他页面不受影响。
+
+   只把 body::before 的青绿水墨底雾换成石青鎏金背景图，
+   页面配色、卡片、筛选、弹窗、行为全部沿用 polish.css，
+   本表里石青 #1A3550 / 群青 #3A6BAA / 泥金 #E8C870 与全局一致。
+   ============================================================ */
+
+/* ---------- 上传入库弹窗 · 石青蓝适配（覆盖 ingest-light.css 默认绿） ---------- */
+:root {
+  --ing-accent:#1f5486; --ing-accent-rgb:31,84,134; --ing-accent-hover:#163c60;
+  --ing-secondary:#b08a32; --ing-secondary-rgb:176,138,50;
+}
+
+/* ---------- 底雾：石青鎏金远山，中心留雾保证文字清晰 ---------- */
+body::before {
+  display:block;
+  background-image:
+    radial-gradient(ellipse 64% 56% at 50% 44%, rgba(252,251,247,.94) 0%, rgba(252,251,247,.86) 42%, rgba(252,251,247,.6) 70%, rgba(252,251,247,.36) 100%),
+    url('assets/shiqing-bg.png');
+  background-size:cover, cover;
+  background-position:center, center center;
+  background-repeat:no-repeat;
+  background-attachment:fixed, fixed;
+  /* 图本身已柔焦：轻微再虚化 + 降饱和，护住文字对比度 */
+  filter:blur(3px) saturate(.88);
+  opacity:.88;
+}

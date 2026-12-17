@@ -1,0 +1,139 @@
+/* ============================================================
+   ingest-light.css
+   上传入库弹窗：统一浅色主题 + 标签分组梳理 + 各页色调适配
+   - 覆盖 polish.css / 各 theme.css 里的深色入库弹窗样式
+   - 纯视觉层，不改结构 / JS / 筛选 / 保存行为
+   - 删除三页对本文件的 <link> 即完全还原
+
+   色调适配：强调色统一走变量，默认值 = 人设图库的常春藤绿；
+   文化习俗 / 街区在各自 theme.css 的 :root 覆盖为酒红 / 墨金。
+     --ing-accent       主强调色（标题 / 选中 chip / 保存按钮）
+     --ing-accent-rgb   同上 RGB 通道，供 rgba() 淡化使用
+     --ing-accent-hover 强调色 hover 深一档
+     --ing-secondary    次强调色（eyebrow / 交替分组底色）
+     --ing-secondary-rgb 同上 RGB 通道
+   ============================================================ */
+
+/* ---- 容器与遮罩：象牙白浅底，替代原来的石青 / 酒红 / 墨黑 ---- */
+.ingest-dialog {
+  background:linear-gradient(180deg, rgba(253,251,246,.995), rgba(243,239,229,.995)) !important;
+  color:#263330 !important;
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.16) !important;
+  border-radius:14px !important;
+  box-shadow:0 30px 90px rgba(var(--ing-accent-rgb, 13,74,60),.24), inset 0 1px rgba(255,255,255,.92) !important;
+}
+.ingest-dialog::backdrop {
+  background:rgba(var(--ing-accent-rgb, 13,74,60),.26) !important;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+
+/* ---- 头部 ---- */
+.ingest-dialog .ingest-head { border-bottom:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.12) !important; }
+.ingest-dialog .ingest-eyebrow { color:var(--ing-secondary, #9a7a2c) !important; }
+.ingest-dialog .ingest-head h2 { color:var(--ing-accent, #0d4a3c) !important; }
+.ingest-dialog .ingest-close { color:#5b6b66 !important; }
+.ingest-dialog .ingest-close:hover { color:var(--ing-accent, #0d4a3c) !important; }
+
+/* ---- 说明文字 ---- */
+.ingest-dialog .ingest-tip { color:#5c6b66 !important; }
+
+/* ---- 拖拽区 ---- */
+.ingest-dialog .ingest-drop {
+  border:1.5px dashed rgba(var(--ing-accent-rgb, 13,74,60),.32) !important;
+  background:rgba(var(--ing-accent-rgb, 13,74,60),.035) !important;
+  color:#263330 !important;
+}
+.ingest-dialog .ingest-drop:hover,
+.ingest-dialog .ingest-drop.over { background:rgba(var(--ing-accent-rgb, 13,74,60),.08) !important; border-color:var(--ing-accent, #0d4a3c) !important; }
+.ingest-dialog .ingest-drop svg { color:var(--ing-accent, #0d4a3c) !important; }
+.ingest-dialog .ingest-drop span { color:#1d2b27 !important; }
+.ingest-dialog .ingest-drop small { color:#6c7b75 !important; }
+
+/* ---- 分区标题 ---- */
+.ingest-dialog .ingest-section-title { color:var(--ing-accent, #0d4a3c) !important; }
+.ingest-dialog .ingest-empty { color:#6c7b75 !important; }
+
+/* ---- 条目卡片 ---- */
+.ingest-dialog .ing-item {
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.14) !important;
+  background:rgba(255,255,255,.72) !important;
+  border-radius:10px !important;
+  box-shadow:0 2px 10px rgba(var(--ing-accent-rgb, 13,74,60),.05);
+}
+.ingest-dialog .ing-thumb { background:#eef1ec !important; border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.16) !important; }
+.ingest-dialog .ing-name { color:#1d2b27 !important; }
+.ingest-dialog .ing-summary { color:#5c6b66 !important; }
+
+/* ---- 输入框 ---- */
+.ingest-dialog .ing-title,
+.ingest-dialog .ing-usage {
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.2) !important;
+  background:#fff !important;
+  color:#1d2b27 !important;
+  border-radius:7px !important;
+}
+.ingest-dialog .ing-title:focus,
+.ingest-dialog .ing-usage:focus { outline:2px solid rgba(var(--ing-accent-rgb, 13,74,60),.32) !important; outline-offset:1px; border-color:transparent !important; }
+.ingest-dialog .ing-title::placeholder,
+.ingest-dialog .ing-usage::placeholder { color:#96a29d !important; }
+.ingest-dialog .ing-usage-label { color:var(--ing-accent, #0d4a3c) !important; }
+
+/* ---- 标签分组：每组一个浅色块，组名做小胶囊，chip 拉开距离 ---- */
+.ingest-dialog .ing-taggrid { gap:9px !important; }
+.ingest-dialog .ing-tagrow {
+  gap:10px;
+  padding:8px 10px;
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.08);
+  border-radius:8px;
+  background:rgba(var(--ing-accent-rgb, 13,74,60),.03);
+}
+.ingest-dialog .ing-tagrow:nth-child(even) { background:rgba(var(--ing-secondary-rgb, 168,134,47),.045); }
+.ingest-dialog .ing-tagname {
+  flex:0 0 58px;
+  color:var(--ing-accent, #0d4a3c) !important;
+  font-weight:700;
+  font-size:11px;
+  line-height:22px;
+}
+.ingest-dialog .ing-chips { gap:7px !important; }
+.ingest-dialog .ing-chip {
+  padding:4px 10px !important;
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.18) !important;
+  background:#fff !important;
+  color:#41514c !important;
+  border-radius:999px !important;
+  font-size:11.5px !important;
+}
+.ingest-dialog .ing-chip:hover { border-color:var(--ing-accent, #0d4a3c) !important; color:var(--ing-accent, #0d4a3c) !important; background:rgba(var(--ing-accent-rgb, 13,74,60),.05) !important; }
+.ingest-dialog .ing-chip.on {
+  background:var(--ing-accent, #0d4a3c) !important;
+  border-color:var(--ing-accent, #0d4a3c) !important;
+  color:#fff !important;
+  font-weight:600;
+}
+.ingest-dialog .ing-chip:focus-visible { outline-color:var(--ing-accent, #0d4a3c) !important; }
+
+/* ---- 移除按钮 ---- */
+.ingest-dialog .ing-remove { border-color:rgba(var(--ing-accent-rgb, 13,74,60),.2) !important; color:#5c6b66 !important; }
+.ingest-dialog .ing-remove:hover { border-color:var(--ing-accent, #0d4a3c) !important; color:var(--ing-accent, #0d4a3c) !important; }
+
+/* ---- 底部操作条 ---- */
+.ingest-dialog .ingest-foot { border-top:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.12) !important; }
+.ingest-dialog .ingest-status { color:#5c6b66 !important; }
+.ingest-dialog .ingest-status.error { color:#b4432f !important; }
+.ingest-dialog .ingest-clear {
+  border:1px solid rgba(var(--ing-accent-rgb, 13,74,60),.22) !important;
+  background:#fff !important;
+  color:#3a4a45 !important;
+}
+.ingest-dialog .ingest-clear:hover { border-color:var(--ing-accent, #0d4a3c) !important; color:var(--ing-accent, #0d4a3c) !important; }
+.ingest-dialog .ingest-save {
+  border:1px solid var(--ing-accent, #0d4a3c) !important;
+  background:var(--ing-accent, #0d4a3c) !important;
+  color:#fff !important;
+}
+.ingest-dialog .ingest-save:hover { background:var(--ing-accent-hover, #0a3c31) !important; }
+
+/* ---- 滚动条 ---- */
+.ingest-dialog .ingest-body::-webkit-scrollbar { width:8px; }
+.ingest-dialog .ingest-body::-webkit-scrollbar-thumb { background:rgba(var(--ing-accent-rgb, 13,74,60),.22); border-radius:8px; }
