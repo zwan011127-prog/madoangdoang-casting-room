@@ -399,9 +399,22 @@
       return [value];
     }
     function applyIngestedToPeople(){
-      for(let i=people.length-1;i>=0;i--) if(people[i].ingested) people.splice(i,1);
-      ingested.forEach((p,i)=>people.push(Object.assign({},p,{id:100000+i})));
-      const n=ingested.length,badge=$("ingestCount");
+      for(let i=people.length-1;i>=0;i--) if(people[i].ingested||people[i].shared) people.splice(i,1);
+      const seen=new Set();
+      /* 共享图库（所有人可见，来自 shared-data.js）优先 */
+      const shared=(window.SHARED_GALLERY&&window.SHARED_GALLERY["文化习俗"])||[];
+      shared.forEach((p,i)=>{
+        const key=p.img||(p.title+"|"+i);
+        if(seen.has(key))return; seen.add(key);
+        people.push(Object.assign({},p,{id:130000+i,ingested:true,shared:true}));
+      });
+      /* 本机上传入库（按图片去重，避免与共享图库重复） */
+      ingested.forEach((p,i)=>{
+        const key=p.img||(p.title+"|local"+i);
+        if(seen.has(key))return; seen.add(key);
+        people.push(Object.assign({},p,{id:100000+i}));
+      });
+      const n=shared.length+ingested.length,badge=$("ingestCount");
       badge.textContent=n;badge.hidden=!n;
     }
     function defaultTags(){

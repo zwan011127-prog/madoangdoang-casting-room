@@ -50,7 +50,18 @@ body[data-board="block"]  {--lib-accent:#2b2b27;--lib-rgb:43,43,39;--lib-sec:#8a
 [hidden]{display:none!important}
 .lib-main{max-width:1240px;margin:0 auto;padding:30px clamp(20px,5vw,64px) 80px;
   display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
-.lib-lead{margin:0 0 22px;color:#5c6b66;font-size:13px;max-width:820px}
+.lib-lead{margin:0 0 18px;color:#5c6b66;font-size:13px;max-width:820px}
+
+/* 共享图库操作区 */
+.lib-share{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  padding:14px 18px;margin-bottom:20px;border:1px solid rgba(var(--lib-rgb),.18);
+  border-left:3px solid var(--lib-accent);border-radius:11px;background:rgba(255,255,255,.7);
+}
+.lib-share-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lib-share-info b{font-family:var(--lib-font-serif,"Songti SC",Georgia,serif);font-size:14px;color:var(--lib-accent);letter-spacing:.03em}
+.lib-share-info span{font-size:12px;color:#6d7b76}
+@media(max-width:640px){.lib-share-info{width:100%}}
 
 /* 板块切换 */
 .lib-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}

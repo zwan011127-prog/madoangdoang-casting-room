@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>库存管理 · 西语短剧选角资料室</title>
   <link rel="stylesheet" href="library.css">
+  <script src="shared-data.js"></script>
 </head>
 <body data-board="casting">
   <header class="lib-header">
@@ -14,7 +15,13 @@
   </header>
 
   <main class="lib-main">
-    <p class="lib-lead">集中整理三个资料室的本机图片：网格预览、多选删除、批量入库、逐张编辑。所有改动写入本机浏览器，原页面刷新后即可看到。</p>
+    <p class="lib-lead">集中整理三个资料室的本机图片：网格预览、多选删除、批量入库、逐张编辑。整理好后点「导出共享文件」，把生成的 shared-data.js 上传到网站目录，所有人打开同一个网址就能看到同一份图库。</p>
+
+    <section class="lib-share" id="libShare">
+      <div class="lib-share-info"><b>公开共享图库</b><span id="libSharedCount">读取中…</span></div>
+      <button type="button" class="lib-btn ghost" id="libLoadShared" title="把网站共享图库载入本机，继续编辑或删除">载入共享图库</button>
+      <button type="button" class="lib-btn primary" id="libExportShared" title="把本机三个资料室的库存导出为 shared-data.js">导出共享文件</button>
+    </section>
 
     <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="选择资料室">
       <button type="button" class="lib-tab active" data-board="casting" role="tab" aria-selected="true">人设图库 <em id="cnt-casting">0</em></button>
@@ -203,6 +210,47 @@
       const pct=Math.min(100,n/(5*1024*1024)*100);
       $("libStorage").innerHTML='<span>本机存储占用</span><div class="lib-meter"><i style="width:'+pct.toFixed(1)+'%"></i></div><b>'+(n/1024/1024).toFixed(2)+' MB</b>';
     }
+    function sharedCount(){
+      const g=window.SHARED_GALLERY||{};
+      return Object.keys(BOARDS).reduce((n,b)=>n+(Array.isArray(g[BOARDS[b].name])?g[BOARDS[b].name].length:0),0);
+    }
+    function renderSharedCount(){
+      const n=sharedCount();
+      $("libSharedCount").textContent=n?("网站共享 "+n+" 张，可载入本机继续编辑"):"网站共享图库为空（导出文件并上传后生效）";
+    }
+    function loadShared(){
+      const g=window.SHARED_GALLERY||{};
+      let added=0,skipped=0;
+      Object.keys(BOARDS).forEach(b=>{
+        const src=g[BOARDS[b].name];if(!Array.isArray(src)||!src.length)return;
+        const key=BOARDS[b].key,cur=readKey(key),seen=new Set(cur.map(r=>r.img||r.title));
+        const next=cur.slice();
+        src.forEach(r=>{const k=r.img||r.title;if(seen.has(k)){skipped++;return}seen.add(k);next.push(Object.assign({},r,{id:Date.now()+Math.random()}));added++});
+        try{localStorage.setItem(key,JSON.stringify(next))}catch(e){toast("本机存储空间不足，载入中断。",true);return}
+      });
+      items=loadItems();selected.clear();renderAll();renderSharedCount();storageMeter();
+      toast(added?("已载入 "+added+" 张共享图片"+(skipped?"，跳过 "+skipped+" 张重复":'')):"没有新的共享图片可载入");
+    }
+    function readKey(key){try{const raw=localStorage.getItem(key);const a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[]}catch(e){return[]}}
+    function exportShared(){
+      const out={};let total=0;
+      Object.keys(BOARDS).forEach(b=>{
+        const arr=readKey(BOARDS[b].key).map(r=>{const o=deep(r);delete o.id;return o});
+        out[BOARDS[b].name]=arr;total+=arr.length;
+      });
+      if(!total){toast("库存为空，没有可导出的图片。",true);return}
+      const text="/* 公开共享图库 · 由库存管理页导出 */\nwindow.SHARED_GALLERY = "+JSON.stringify(out,null,2)+";\n";
+      try{
+        const blob=new Blob([text],{type:"text/javascript;charset=utf-8"});
+        const url=URL.createObjectURL(blob),a=document.createElement("a");
+        a.href=url;a.download="shared-data.js";document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+        toast("已导出 shared-data.js（"+total+" 张），请上传到网站目录覆盖原文件。");
+      }catch(e){toast("导出失败："+e.message,true)}
+    }
+    $("libLoadShared").onclick=loadShared;
+    $("libExportShared").onclick=exportShared;
+
     function match(rec){
       if(query){const hay=[rec.title,rec.usage,...(rec.tags||[])].join(" ").toLowerCase();if(!hay.includes(query.toLowerCase()))return false}
       const B=BOARDS[board];
@@ -382,6 +430,7 @@
       $("editDialog").close();
     };
     window.addEventListener("storage",e=>{if(Object.values(BOARDS).some(b=>b.key===e.key)){items=loadItems();selected.clear();renderAll()}});
+    renderSharedCount();
     switchBoard("casting");
   </script>
 </body>
