@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>库存管理 · 西语短剧选角资料室</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-board="casting">
+  <header class="lib-header">
+    <a class="lib-back" href="overview.html">← 返回总览</a>
+    <div class="lib-brand"><span class="lib-eyebrow">CASTING ROOM · ASSET LIBRARY</span><h1>库存管理</h1></div>
+    <div class="lib-storage" id="libStorage"></div>
+  </header>
+
+  <main class="lib-main">
+    <p class="lib-lead">集中整理三个资料室的本机图片：网格预览、多选删除、批量入库、逐张编辑。所有改动写入本机浏览器，原页面刷新后即可看到。</p>
+
+    <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="选择资料室">
+      <button type="button" class="lib-tab active" data-board="casting" role="tab" aria-selected="true">人设图库 <em id="cnt-casting">0</em></button>
+      <button type="button" class="lib-tab" data-board="culture" role="tab" aria-selected="false">文化习俗 <em id="cnt-culture">0</em></button>
+      <button type="button" class="lib-tab" data-board="block" role="tab" aria-selected="false">街区 <em id="cnt-block">0</em></button>
+    </nav>
+
+    <section class="lib-controls">
+      <label class="lib-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="libSearch" placeholder="搜索名称、标签或创作提示" aria-label="搜索库存图片">
+      </label>
+      <button type="button" class="lib-btn primary" id="libImportOpen">批量导入</button>
+    </section>
+
+    <section class="lib-filters" id="libFilters" aria-label="按标签筛选"></section>
+
+    <section class="lib-actionbar">
+      <label class="lib-checkall"><input type="checkbox" id="libCheckAll"> 全选当前结果</label>
+      <span class="lib-count" id="libShown">显示 0 / 0</span>
+      <span class="lib-sel" id="libSelWrap" hidden>已选 <b id="libSelN">0</b> 张
+        <button type="button" class="lib-btn danger sm" id="libDelSel">删除所选</button>
+        <button type="button" class="lib-btn ghost sm" id="libSelClear">取消</button>
+      </span>
+    </section>
+
+    <div class="lib-grid" id="libGrid"></div>
+    <div class="lib-empty" id="libEmpty" hidden>
+      <div class="lib-empty-icon">◇</div>
+      <h3>这个资料室还没有图片</h3>
+      <p>点右上角「批量导入」加入图片，或回到原页面用「上传入库」添加。</p>
+    </div>
+  </main>
+
+  <dialog class="lib-dialog" id="importDialog" aria-labelledby="importTitle">
+    <div class="lib-dialog-head">
+      <div><span class="lib-eyebrow">BATCH INTAKE</span><h2 id="importTitle">批量导入</h2></div>
+      <button type="button" class="lib-x" id="importClose" aria-label="关闭">×</button>
+    </div>
+    <div class="lib-dialog-body">
+      <div class="lib-drop" id="importDrop" tabindex="0" role="button" aria-label="选择或拖入图片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+        <span>点击选择图片，或把图片拖到这里</span>
+        <small>支持 JPG / PNG / WebP，可多选</small>
+        <input type="file" id="importFile" accept="image/*" multiple hidden>
+      </div>
+      <section class="lib-unified">
+        <div class="lib-unified-head">
+          <h3>统一标签</h3>
+          <button type="button" class="lib-btn ghost sm" id="applyUnified">应用到全部待入库</button>
+        </div>
+        <p>在这里选一次，新导入的图片都会带上；下面每张都可以单独微调。</p>
+        <div class="lib-taggrid" id="unifiedTags"></div>
+      </section>
+      <div class="lib-draftlist" id="draftList"></div>
+      <p class="lib-draftempty" id="draftEmpty">还没有待入库图片，先选择文件。</p>
+    </div>
+    <div class="lib-dialog-foot">
+      <span class="lib-msg" id="importMsg" role="status"></span>
+      <button type="button" class="lib-btn ghost" id="draftClear">清空待入库</button>
+      <button type="button" class="lib-btn primary" id="draftSave">保存全部到库存</button>
+    </div>
+  </dialog>
+
+  <dialog class="lib-dialog edit-dialog" id="editDialog">
+    <div class="lib-dialog-head">
+      <div><span class="lib-eyebrow">EDIT ITEM</span><h2>编辑图片</h2></div>
+      <button type="button" class="lib-x" id="editClose" aria-label="关闭">×</button>
+    </div>
+    <div class="lib-dialog-body">
+      <div class="lib-editpreview"><img id="editImg" alt=""></div>
+      <label class="lib-field">名称<input id="editName" type="text" maxlength="30"></label>
+      <label class="lib-field">创作使用提示<textarea id="editUsage" maxlength="120" rows="2" placeholder="选填"></textarea></label>
+      <div class="lib-taggrid" id="editTags"></div>
+    </div>
+    <div class="lib-dialog-foot">
+      <span class="lib-msg" id="editMsg" role="status"></span>
+      <button type="button" class="lib-btn ghost" id="editCancel">取消</button>
+      <button type="button" class="lib-btn primary" id="editSave">保存修改</button>
+    </div>
+  </dialog>
+
+  <div class="lib-toast" id="libToast" role="status" hidden></div>
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const deep = o => JSON.parse(JSON.stringify(o));
+    const intersect = (values, source) => (values||[]).filter(v => (source||[]).includes(v));
+
+    const TREES = {
+      background: {"欧洲":["南欧／地中海","北西欧","中东欧"],"亚洲":["东亚","东南亚","南亚","西亚","其他"],"非洲":["北非","撒哈拉以南非洲"],"北美":["美国／加拿大"],"拉丁美洲":["欧裔","原住民／混合背景","非裔"],"大洋洲":["澳大利亚／新西兰"]},
+      vibe: {"亲和":["温婉","活泼","慈祥"],"理性":["干练","冷静"],"张力":["凌厉","霸道","明艳"]},
+      ageRanges: {"儿童":"6–12岁","年少":"13–17岁","成年":"18–39岁","中年":"40–59岁","老年":"60岁以上"},
+      region: {"欧洲":["泛欧洲","西班牙"],"拉丁美洲":["泛拉美","墨西哥"]},
+      scene: {"空间场景":["低收入区","平民区","中产区","富裕区","商业区","市集"],"地域配乐":["拉美传统民俗音乐","拉丁都市流行音乐"],"环境音效":["城市街道环境音","乡村/自然环境音","家庭室内环境音"]}
+    };
+    const AGE_VALUE = {"儿童":"9岁","年少":"15岁","成年":"28岁","中年":"45岁","老年":"68岁"};
+    const AGE_KEY = Object.fromEntries(Object.entries(AGE_VALUE).map(([k,v])=>[v,k]));
+    const flat = tree => Object.entries(tree).flatMap(([p,c])=>[p,...c]);
+
+    const BOARDS = {
+      casting: {
+        name:"人设图库", key:"casting-room-ingested-v1",
+        groups:[
+          {key:"skin",name:"肤色",values:["浅","浅中","中","中深","深"],multi:false},
+          {key:"background",name:"人物背景",values:flat(TREES.background),multi:true},
+          {key:"gender",name:"角色性别",values:["女","男"],multi:false},
+          {key:"socialClass",name:"阶级",values:["富人","大众"],multi:false},
+          {key:"vibe",name:"气质",values:flat(TREES.vibe),multi:true},
+          {key:"age",name:"年龄",values:Object.keys(TREES.ageRanges),multi:false},
+          {key:"persona",name:"人设",values:["御姐","弟弟","老实人","巨婴","白莲花","霸总","乖乖女"],multi:true}
+        ],
+        defaultTags(){return {skin:"中深",background:[],gender:"女",socialClass:"大众",vibe:[],age:"成年",persona:[]}},
+        expand(k,v){if(k==="background"&&TREES.background[v])return [...TREES.background[v],v];if(k==="vibe"&&TREES.vibe[v])return [...TREES.vibe[v],v];if(k==="age")return [];return [v]},
+        required(t){return !!(t.skin&&t.gender&&t.socialClass&&t.age)},
+        requiredText:"请至少选好肤色、性别、阶级和年龄。",
+        toRecord(d){
+          const background=d.tags.background.flatMap(v=>this.expand("background",v));
+          const vibe=d.tags.vibe.flatMap(v=>this.expand("vibe",v));
+          return {
+            title:d.name||"未命名",img:d.img,ingested:true,
+            tags:[d.tags.skin+"肤色",...background,d.tags.gender,d.tags.socialClass,...vibe,AGE_VALUE[d.tags.age],...d.tags.persona].filter(Boolean),
+            skin:d.tags.skin,background:[...new Set(background)],gender:d.tags.gender,
+            socialClass:d.tags.socialClass,vibe:[...new Set(vibe)],persona:d.tags.persona.slice(),
+            age:AGE_VALUE[d.tags.age]||"28岁",hair:"#2a2220",bg:"#dfe6e9",shirt:"#5c6f7a",style:0,
+            desc:"本机上传的选角参考图。",usage:d.usage||"未填写创作使用提示。"
+          };
+        },
+        fromRecord(rec){return {
+          skin:rec.skin||"中深",background:intersect(this.groups[1].values,rec.background),
+          gender:rec.gender||"女",socialClass:rec.socialClass||"大众",
+          vibe:intersect(this.groups[4].values,rec.vibe),age:AGE_KEY[rec.age]||"成年",
+          persona:intersect(this.groups[6].values,rec.persona)
+        }},
+        groupValues(rec,g){
+          if(g.key==="skin")return rec.skin?[rec.skin]:[];
+          if(g.key==="age")return AGE_KEY[rec.age]?[AGE_KEY[rec.age]]:[];
+          if(Array.isArray(rec[g.key]))return rec[g.key];
+          return rec[g.key]?[rec[g.key]]:[];
+        }
+      },
+      culture: {
+        name:"文化习俗", key:"culture-room-ingested-v1",
+        groups:[
+          {key:"type",name:"类型",values:["节庆","礼仪","花纹","服饰","饮食"],multi:false},
+          {key:"region",name:"地区",values:flat(TREES.region),multi:true}
+        ],
+        defaultTags(){return {type:"节庆",region:[]}},
+        expand(k,v){if(k==="region"&&TREES.region[v])return [...TREES.region[v],v];return [v]},
+        required(t){return !!(t.type&&t.region.length)},
+        requiredText:"请至少选好类型和地区。",
+        toRecord(d){
+          const region=d.tags.region.flatMap(v=>this.expand("region",v));
+          return {title:d.name||"未命名",img:d.img,ingested:true,tags:[d.tags.type,...new Set(region)],
+            type:d.tags.type,region:[...new Set(region)],tone:"#2c5069",accent:"#c2a06a",bg:"#e9e4d9",
+            desc:"本机上传的文化习俗参考图。",usage:d.usage||"未填写创作使用提示。"};
+        },
+        fromRecord(rec){return {type:rec.type||"节庆",region:intersect(this.groups[1].values,rec.region)}},
+        groupValues(rec,g){return g.key==="type"?(rec.type?[rec.type]:[]):(rec.region||[])}
+      },
+      block: {
+        name:"街区", key:"block-room-ingested-v1",
+        groups:Object.entries(TREES.scene).map(([parent,children])=>({key:"scene",name:parent,values:children,multi:true})),
+        defaultTags(){return {scene:[]}},
+        expand(k,v){if(k==="scene"&&TREES.scene[v])return [...TREES.scene[v],v];return [v]},
+        required(t){return !!t.scene.length},
+        requiredText:"请至少选好一个街区标签。",
+        toRecord(d){
+          const scene=d.tags.scene.flatMap(v=>this.expand("scene",v));
+          return {title:d.name||"未命名",img:d.img,ingested:true,tags:[...new Set(scene)],scene:[...new Set(scene)],
+            tone:"#2c5069",accent:"#c2a06a",bg:"#e9e4d9",
+            desc:"本机上传的街区参考图。",usage:d.usage||"未填写创作使用提示。"};
+        },
+        fromRecord(rec){return {scene:intersect(flat(TREES.scene),rec.scene)}},
+        groupValues(rec,g){return rec.scene||[]}
+      }
+    };
+
+    let board="casting", items=[], selected=new Set(), filters={}, query="", drafts=[], unified=null, editState=null;
+    function loadItems(){try{const raw=localStorage.getItem(BOARDS[board].key);const a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[]}catch(e){return[]}}
+    function persist(arr){try{localStorage.setItem(BOARDS[board].key,JSON.stringify(arr));return true}catch(e){toast("本机存储空间不足，请先删除部分图片。",true);return false}}
+    function toast(msg,error){const t=$("libToast");t.textContent=msg;t.classList.toggle("error",!!error);t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2800)}
+    function setMsg(id,msg,error){const el=$(id);el.textContent=msg||"";el.classList.toggle("error",!!error)}
+    function storageMeter(){
+      let n=0;Object.values(BOARDS).forEach(b=>{n+=(localStorage.getItem(b.key)||"").length});
+      const pct=Math.min(100,n/(5*1024*1024)*100);
+      $("libStorage").innerHTML='<span>本机存储占用</span><div class="lib-meter"><i style="width:'+pct.toFixed(1)+'%"></i></div><b>'+(n/1024/1024).toFixed(2)+' MB</b>';
+    }
+    function match(rec){
+      if(query){const hay=[rec.title,rec.usage,...(rec.tags||[])].join(" ").toLowerCase();if(!hay.includes(query.toLowerCase()))return false}
+      const B=BOARDS[board];
+      for(const [gid,vals] of Object.entries(filters)){
+        if(!vals||!vals.size)continue;
+        const gi=Number(gid.split(":")[1]),g=B.groups[gi];if(!g)continue;
+        const have=B.groupValues(rec,g);
+        if(![...vals].some(v=>have.includes(v)))return false;
+      }
+      return true;
+    }
+    function visible(){return items.map((rec,i)=>({rec,i})).filter(o=>match(o.rec))}
+    function renderFilters(){
+      const B=BOARDS[board],present=new Set();
+      items.forEach(rec=>B.groups.forEach(g=>B.groupValues(rec,g).forEach(v=>present.add(v))));
+      $("libFilters").innerHTML=B.groups.map((g,gi)=>{
+        const vals=g.values.filter(v=>present.has(v));if(!vals.length)return "";
+        const gid=board+":"+gi,sel=filters[gid]||new Set();
+        return '<div class="lib-filterrow"><span>'+esc(g.name)+'</span><div>'+vals.map(v=>
+          '<button type="button" class="lib-chip'+(sel.has(v)?" on":"")+'" data-gid="'+gid+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("")+'</div></div>';
+      }).join("");
+    }
+    function renderGrid(){
+      const rows=visible();
+      $("libShown").textContent="显示 "+rows.length+" / "+items.length;
+      $("libEmpty").hidden=items.length>0;
+      $("libGrid").innerHTML=rows.map(({rec,i})=>
+        '<article class="lib-card'+(selected.has(i)?" selected":"")+'" data-i="'+i+'" tabindex="0">'
+        +'<label class="lib-pick"><input type="checkbox" data-pick="'+i+'" '+(selected.has(i)?"checked":"")+' aria-label="选择 '+esc(rec.title)+'"></label>'
+        +'<div class="lib-thumb"><img src="'+esc(rec.img)+'" alt="'+esc(rec.title)+'" loading="lazy"></div>'
+        +'<div class="lib-cardbody"><h3>'+esc(rec.title||"未命名")+'</h3><p class="lib-tags">'+esc((rec.tags||[]).slice(0,4).join(" · "))+((rec.tags||[]).length>4?" …":"")+'</p><p class="lib-usage">'+esc(rec.usage||"")+'</p></div>'
+        +'<div class="lib-cardfoot"><button type="button" data-edit="'+i+'">编辑</button><button type="button" class="del" data-del="'+i+'">删除</button></div>'
+        +'</article>').join("");
+      $("libSelWrap").hidden=!selected.size;$("libSelN").textContent=selected.size;
+      $("libCheckAll").checked=rows.length>0&&rows.every(o=>selected.has(o.i));
+    }
+    function renderCounts(){Object.keys(BOARDS).forEach(b=>{try{const a=JSON.parse(localStorage.getItem(BOARDS[b].key)||"[]");$("cnt-"+b).textContent=Array.isArray(a)?a.length:0}catch(e){$("cnt-"+b).textContent=0}})}
+    function renderAll(){renderCounts();renderFilters();renderGrid();storageMeter()}
+    function toggleSel(i){if(selected.has(i))selected.delete(i);else selected.add(i);renderGrid()}
+    function switchBoard(b){
+      board=b;document.body.dataset.board=b;
+      document.querySelectorAll(".lib-tab").forEach(t=>{const on=t.dataset.board===b;t.classList.toggle("active",on);t.setAttribute("aria-selected",on?"true":"false")});
+      items=loadItems();selected.clear();filters={};query="";$("libSearch").value="";
+      unified=BOARDS[b].defaultTags();renderUnified();renderDrafts();renderAll();setMsg("importMsg","");
+    }
+    function removeIndices(idxs){
+      if(!idxs.length)return;
+      if(!confirm("确定删除选中的 "+idxs.length+" 张图片吗？此操作不可撤销。"))return;
+      const set=new Set(idxs),arr=items.filter((_,i)=>!set.has(i));
+      if(!persist(arr))return;items=arr;selected.clear();renderAll();toast("已删除 "+idxs.length+" 张。");
+    }
+
+    document.getElementById("libTabs").addEventListener("click",e=>{const t=e.target.closest(".lib-tab");if(t)switchBoard(t.dataset.board)});
+    $("libSearch").addEventListener("input",e=>{query=e.target.value.trim();renderGrid()});
+    $("libFilters").addEventListener("click",e=>{
+      const c=e.target.closest(".lib-chip");if(!c)return;
+      const gid=c.dataset.gid,v=c.dataset.v,set=filters[gid]||new Set();
+      if(set.has(v))set.delete(v);else set.add(v);filters[gid]=set;renderFilters();renderGrid();
+    });
+    $("libCheckAll").addEventListener("change",e=>{
+      const rows=visible();
+      if(e.target.checked)rows.forEach(o=>selected.add(o.i));else rows.forEach(o=>selected.delete(o.i));
+      renderGrid();
+    });
+    $("libSelClear").onclick=()=>{selected.clear();renderGrid()};
+    $("libDelSel").onclick=()=>removeIndices([...selected]);
+    $("libGrid").addEventListener("click",e=>{
+      const ed=e.target.closest("[data-edit]");if(ed){openEdit("saved",Number(ed.dataset.edit));return}
+      const dl=e.target.closest("[data-del]");if(dl){removeIndices([Number(dl.dataset.del)]);return}
+      if(e.target.closest(".lib-pick"))return;
+      const card=e.target.closest(".lib-card");if(card)toggleSel(Number(card.dataset.i));
+    });
+    $("libGrid").addEventListener("change",e=>{const p=e.target.closest("[data-pick]");if(p)toggleSel(Number(p.dataset.pick))});
+    $("libGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("lib-card")){e.preventDefault();toggleSel(Number(e.target.dataset.i))}});
+
+    function tagRowHTML(g,gi,tags,prefix){
+      const val=tags[g.key];
+      return '<div class="lib-tagrow"><span class="lib-tagname">'+esc(g.name)+'</span><div class="lib-chips">'+g.values.map(v=>{
+        const on=g.multi?(Array.isArray(val)&&val.includes(v)):val===v;
+        return '<button type="button" class="lib-chip'+(on?" on":"")+'" data-p="'+prefix+'" data-gi="'+gi+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';
+      }).join("")+'</div></div>';
+    }
+    function toggleTag(tags,gi,v){const g=BOARDS[board].groups[gi];if(g.multi){const cur=tags[g.key]||[];tags[g.key]=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]}else tags[g.key]=tags[g.key]===v?"":v}
+    function renderUnified(){$("unifiedTags").innerHTML=BOARDS[board].groups.map((g,gi)=>tagRowHTML(g,gi,unified,"u")).join("")}
+    function renderEditTags(){if(editState)$("editTags").innerHTML=BOARDS[board].groups.map((g,gi)=>tagRowHTML(g,gi,editState.tags,"e")).join("")}
+    function renderDrafts(){
+      $("draftEmpty").hidden=drafts.length>0;
+      $("draftList").innerHTML=drafts.map((d,i)=>
+        '<div class="lib-draft"><div class="lib-thumb"><img src="'+d.img+'" alt=""></div>'
+        +'<div class="lib-draftfields"><input class="lib-draftname" data-i="'+i+'" value="'+esc(d.name)+'" maxlength="30" aria-label="名称">'
+        +'<input class="lib-draftusage" data-i="'+i+'" value="'+esc(d.usage||"")+'" maxlength="120" placeholder="创作使用提示" aria-label="创作使用提示"></div>'
+        +'<button type="button" class="lib-btn ghost sm" data-draftedit="'+i+'">编辑标签</button>'
+        +'<button type="button" class="lib-draftremove" data-draftrm="'+i+'" aria-label="移除">×</button></div>').join("");
+    }
+    $("unifiedTags").addEventListener("click",e=>{const c=e.target.closest(".lib-chip");if(!c)return;toggleTag(unified,Number(c.dataset.gi),c.dataset.v);renderUnified()});
+    $("editTags").addEventListener("click",e=>{const c=e.target.closest(".lib-chip");if(!c||!editState)return;toggleTag(editState.tags,Number(c.dataset.gi),c.dataset.v);renderEditTags()});
+    $("draftList").addEventListener("input",e=>{
+      const t=e.target,i=Number(t.dataset.i);if(!drafts[i])return;
+      if(t.classList.contains("lib-draftname"))drafts[i].name=t.value.replace(/[<>"']/g,"").slice(0,30);
+      else if(t.classList.contains("lib-draftusage"))drafts[i].usage=t.value.replace(/[<>"']/g,"").slice(0,120);
+    });
+    $("draftList").addEventListener("click",e=>{
+      const ed=e.target.closest("[data-draftedit]");if(ed){openEdit("draft",Number(ed.dataset.draftedit));return}
+      const rm=e.target.closest("[data-draftrm]");if(rm){drafts.splice(Number(rm.dataset.draftrm),1);renderDrafts();return}
+    });
+
+    function compress(file,maxSide,quality){
+      return new Promise((resolve,reject)=>{
+        const r=new FileReader();r.onerror=()=>reject();
+        r.onload=()=>{const img=new Image();img.onerror=()=>reject();img.onload=()=>{
+          const s=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+          const w=Math.max(1,Math.round(img.naturalWidth*s)),h=Math.max(1,Math.round(img.naturalHeight*s));
+          const c=document.createElement("canvas");c.width=w;c.height=h;
+          const x=c.getContext("2d");x.fillStyle="#f6f7f3";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+          resolve(c.toDataURL("image/jpeg",quality));
+        };img.src=r.result};r.readAsDataURL(file);
+      });
+    }
+    async function addFiles(list){
+      const files=[...list].filter(f=>/^image\//.test(f.type));
+      if(!files.length){setMsg("importMsg","请选择 JPG、PNG 或 WebP 图片。",true);return}
+      setMsg("importMsg","正在处理 "+files.length+" 张图片…");let ok=0;
+      for(const f of files){try{const img=await compress(f,520,.78);drafts.push({img,name:f.name.replace(/\.[^.]+$/,"").replace(/[<>"']/g,"").slice(0,30)||"未命名",usage:"",tags:deep(unified)});ok++}catch(e){}}
+      renderDrafts();setMsg("importMsg","已暂存 "+ok+" 张，统一标签已套用，可逐张微调。");
+    }
+    $("libImportOpen").onclick=()=>{$("importMsg").textContent="";$("importDialog").showModal()};
+    $("importClose").onclick=()=>$("importDialog").close();
+    $("editClose").onclick=()=>$("editDialog").close();
+    $("editCancel").onclick=()=>$("editDialog").close();
+    $("importDialog").addEventListener("click",e=>{if(e.target===$("importDialog"))$("importDialog").close()});
+    $("editDialog").addEventListener("click",e=>{if(e.target===$("editDialog"))$("editDialog").close()});
+    const drop=$("importDrop");
+    drop.onclick=()=>$("importFile").click();
+    drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("importFile").click()}};
+    $("importFile").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+    ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+    ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+    drop.addEventListener("drop",e=>{if(e.dataTransfer)addFiles(e.dataTransfer.files)});
+    $("applyUnified").onclick=()=>{drafts.forEach(d=>d.tags=deep(unified));renderDrafts();setMsg("importMsg","已把统一标签应用到 "+drafts.length+" 张待入库图片。")};
+    $("draftClear").onclick=()=>{drafts=[];renderDrafts();setMsg("importMsg","已清空待入库图片。")};
+    $("draftSave").onclick=()=>{
+      if(!drafts.length){setMsg("importMsg","没有待入库的图片。",true);return}
+      const B=BOARDS[board],valid=drafts.filter(d=>B.required(d.tags));
+      if(!valid.length){setMsg("importMsg",B.requiredText,true);return}
+      const prev=items.slice();valid.forEach(d=>items.push(B.toRecord(d)));
+      if(!persist(items)){items=prev;return}
+      drafts=drafts.filter(d=>!valid.includes(d));renderDrafts();renderAll();
+      setMsg("importMsg","已保存 "+valid.length+" 张到库存。"+(drafts.length?" 另有 "+drafts.length+" 张因标签不全未保存。":""));
+      toast("已入库 "+valid.length+" 张");
+    };
+    function openEdit(kind,i){
+      if(kind==="saved"){
+        const rec=items[i];if(!rec)return;
+        editState={kind,i,img:rec.img,name:rec.title||"未命名",usage:rec.usage||"",tags:BOARDS[board].fromRecord(rec)};
+      }else{
+        const d=drafts[i];if(!d)return;
+        editState={kind,i,img:d.img,name:d.name,usage:d.usage||"",tags:deep(d.tags)};
+      }
+      $("editImg").src=editState.img;$("editName").value=editState.name;$("editUsage").value=editState.usage;
+      renderEditTags();setMsg("editMsg","");$("editDialog").showModal();
+    }
+    $("editSave").onclick=()=>{
+      if(!editState)return;
+      editState.name=$("editName").value.replace(/[<>"']/g,"").slice(0,30)||"未命名";
+      editState.usage=$("editUsage").value.replace(/[<>"']/g,"").slice(0,120);
+      const B=BOARDS[board];
+      if(!B.required(editState.tags)){setMsg("editMsg",B.requiredText,true);return}
+      if(editState.kind==="saved"){
+        const prev=items.slice();
+        items[editState.i]=B.toRecord({name:editState.name,img:editState.img,usage:editState.usage,tags:editState.tags});
+        if(!persist(items)){items=prev;return}
+        renderAll();toast("已保存修改");
+      }else{
+        const d=drafts[editState.i];d.name=editState.name;d.usage=editState.usage;d.tags=deep(editState.tags);
+        renderDrafts();toast("已更新待入库图片");
+      }
+      $("editDialog").close();
+    };
+    window.addEventListener("storage",e=>{if(Object.values(BOARDS).some(b=>b.key===e.key)){items=loadItems();selected.clear();renderAll()}});
+    switchBoard("casting");
+  </script>
+</body>
+</html>
