@@ -20,7 +20,9 @@
     <section class="lib-share" id="libShare">
       <div class="lib-share-info"><b>公开共享图库</b><span id="libSharedCount">读取中…</span></div>
       <button type="button" class="lib-btn ghost" id="libLoadShared" title="把网站共享图库载入本机，继续编辑或删除">载入共享图库</button>
-      <button type="button" class="lib-btn primary" id="libExportShared" title="把本机三个资料室的库存导出为 shared-data.js">导出共享文件</button>
+      <button type="button" class="lib-btn ghost" id="libExportShared" title="把本机三个资料室的库存导出为 shared-data.js">导出共享文件</button>
+      <button type="button" class="lib-btn primary" id="libPublish" title="一键把本机库存发布到线上，所有人刷新即可看到">发布到线上</button>
+      <button type="button" class="lib-btn ghost sm" id="libPublishCfg" title="设置发布地址和口令">设置</button>
     </section>
 
     <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="选择资料室">
@@ -101,6 +103,24 @@
       <span class="lib-msg" id="editMsg" role="status"></span>
       <button type="button" class="lib-btn ghost" id="editCancel">取消</button>
       <button type="button" class="lib-btn primary" id="editSave">保存修改</button>
+    </div>
+  </dialog>
+
+  <dialog class="lib-dialog publish-dialog" id="publishDialog">
+    <div class="lib-dialog-head">
+      <div><h2>发布设置</h2></div>
+      <button type="button" class="lib-x" id="pubClose" aria-label="关闭">×</button>
+    </div>
+    <div class="lib-dialog-body">
+      <p class="pub-hint">在这里填一次，之后点「发布到线上」即可一键更新。信息只保存在你当前浏览器，不会写进网站代码，别人打开页面看不到。</p>
+      <label class="lib-field">发布接口地址<input id="pubUrl" type="url" placeholder="https://你的-worker.你的账号.workers.dev" spellcheck="false"></label>
+      <label class="lib-field">发布口令<input id="pubKey" type="password" placeholder="与 Worker 的 RELEASE_KEY 一致" autocomplete="off"></label>
+      <p class="pub-note">还没有接口？先按说明部署一个 Worker，把地址和口令发给你的人才能发布。</p>
+    </div>
+    <div class="lib-dialog-foot">
+      <span class="lib-msg" id="pubMsg" role="status"></span>
+      <button type="button" class="lib-btn ghost" id="pubCancel">取消</button>
+      <button type="button" class="lib-btn primary" id="pubSave">保存设置</button>
     </div>
   </dialog>
 
@@ -232,24 +252,87 @@
       toast(added?("已载入 "+added+" 张共享图片"+(skipped?"，跳过 "+skipped+" 张重复":'')):"没有新的共享图片可载入");
     }
     function readKey(key){try{const raw=localStorage.getItem(key);const a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[]}catch(e){return[]}}
-    function exportShared(){
+    function buildSharedText(){
       const out={};let total=0;
       Object.keys(BOARDS).forEach(b=>{
         const arr=readKey(BOARDS[b].key).map(r=>{const o=deep(r);delete o.id;return o});
         out[BOARDS[b].name]=arr;total+=arr.length;
       });
-      if(!total){toast("库存为空，没有可导出的图片。",true);return}
-      const text="/* 公开共享图库 · 由库存管理页导出 */\nwindow.SHARED_GALLERY = "+JSON.stringify(out,null,2)+";\n";
+      return {text:"/* 公开共享图库 · 由库存管理页导出 */\nwindow.SHARED_GALLERY = "+JSON.stringify(out,null,2)+";\n",total:total};
+    }
+    function exportShared(){
+      const r=buildSharedText();
+      if(!r.total){toast("库存为空，没有可导出的图片。",true);return}
       try{
-        const blob=new Blob([text],{type:"text/javascript;charset=utf-8"});
+        const blob=new Blob([r.text],{type:"text/javascript;charset=utf-8"});
         const url=URL.createObjectURL(blob),a=document.createElement("a");
         a.href=url;a.download="shared-data.js";document.body.appendChild(a);a.click();a.remove();
         setTimeout(()=>URL.revokeObjectURL(url),1500);
-        toast("已导出 shared-data.js（"+total+" 张），请上传到网站目录覆盖原文件。");
+        toast("已导出 shared-data.js（"+r.total+" 张），请上传到网站目录覆盖原文件。");
       }catch(e){toast("导出失败："+e.message,true)}
+    }
+
+    /* ---- 一键发布（经 Cloudflare Worker 代理，前端不接触 GitHub Token）---- */
+    const PUB_URL_KEY="library-publish-url", PUB_KEY_KEY="library-publish-secret";
+    function getPubCfg(){try{return {url:localStorage.getItem(PUB_URL_KEY)||"",key:localStorage.getItem(PUB_KEY_KEY)||""}}catch(e){return{url:"",key:""}}}
+    function setPubCfg(url,key){try{localStorage.setItem(PUB_URL_KEY,url);localStorage.setItem(PUB_KEY_KEY,key);return true}catch(e){return false}}
+    function openPubCfg(){
+      const c=getPubCfg();
+      $("pubUrl").value=c.url;$("pubKey").value=c.key;
+      setMsg("pubMsg","");$("publishDialog").showModal();
+    }
+    function savePubCfg(){
+      let url=$("pubUrl").value.trim().replace(/\/+$/,""),key=$("pubKey").value.trim();
+      if(!url){setMsg("pubMsg","请填写发布接口地址",true);return}
+      if(!/^https:\/\//i.test(url)){setMsg("pubMsg","地址必须以 https:// 开头",true);return}
+      if(!key){setMsg("pubMsg","请填写发布口令",true);return}
+      if(!setPubCfg(url,key)){setMsg("pubMsg","本机无法保存设置",true);return}
+      $("publishDialog").close();
+      toast("发布设置已保存");
+    }
+    function normalizeWorkerUrl(url){
+      // 兼容用户填成 Worker 首页或带 /shared-data.js 的情况，统一成根地址
+      try{const u=new URL(url);return u.origin+u.pathname.replace(/\/+$/,"")}catch(e){return url.replace(/\/+$/,"")}
+    }
+    async function publish(){
+      const r=buildSharedText();
+      if(!r.total){toast("库存为空，没有可发布的图片。",true);return}
+      const c=getPubCfg();
+      if(!c.url||!c.key){openPubCfg();toast("请先设置发布地址和口令",true);return}
+      const btn=$("libPublish"),old=btn.textContent;
+      btn.disabled=true;btn.textContent="发布中…";
+      try{
+        const resp=await fetch(normalizeWorkerUrl(c.url),{
+          method:"POST",
+          headers:{"Content-Type":"application/json; charset=utf-8","X-Release-Key":c.key},
+          body:JSON.stringify({content:r.text})
+        });
+        let data={};try{data=await resp.json()}catch(e){}
+        if(!resp.ok||!data.ok){throw new Error(data.error||("发布失败（HTTP "+resp.status+"）"))}
+        // 发布成功后更新页面显示的共享计数（重新读一次线上数据）
+        try{
+          const fresh=await fetch("shared-data.js?t="+Date.now(),{cache:"no-store"});
+          if(fresh.ok){
+            const code=await fresh.text();const sandbox={window:{}};
+            (new Function("window",code))(sandbox.window);
+            window.SHARED_GALLERY=sandbox.window.SHARED_GALLERY||window.SHARED_GALLERY;
+            renderSharedCount();
+          }
+        }catch(e){}
+        toast("已发布 "+r.total+" 张"+(data.commit?(" · "+data.commit):"")+"，网站更新后刷新前端即可看到。");
+      }catch(e){
+        toast("发布失败："+e.message,true);
+      }finally{
+        btn.disabled=false;btn.textContent=old;
+      }
     }
     $("libLoadShared").onclick=loadShared;
     $("libExportShared").onclick=exportShared;
+    $("libPublish").onclick=publish;
+    $("libPublishCfg").onclick=openPubCfg;
+    $("pubSave").onclick=savePubCfg;
+    $("pubCancel").onclick=()=>$("publishDialog").close();
+    $("pubClose").onclick=()=>$("publishDialog").close();
 
     function match(rec){
       if(query){const hay=[rec.title,rec.usage,...(rec.tags||[])].join(" ").toLowerCase();if(!hay.includes(query.toLowerCase()))return false}
