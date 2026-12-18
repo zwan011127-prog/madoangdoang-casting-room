@@ -236,7 +236,7 @@
     }
     function renderSharedCount(){
       const n=sharedCount();
-      $("libSharedCount").textContent=n?("网站共享 "+n+" 张，可载入本机继续编辑"):"网站共享图库为空（导出文件并上传后生效）";
+      $("libSharedCount").textContent=n?("网站共享 "+n+" 张，可载入本机继续编辑"):"网站共享图库为空（发布本机库存后生效）";
     }
     function loadShared(){
       const g=window.SHARED_GALLERY||{};
