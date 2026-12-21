@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="ingest-light.css">
   <script>try{document.documentElement.dataset.sidebar=localStorage.getItem('persona-sidebar')||'collapsed'}catch{document.documentElement.dataset.sidebar='collapsed'}</script>
   <script src="sidebar.js" defer></script>
+  <script src="shared-data.js"></script>
 </head>
 <body>
   <div class="shell">
@@ -105,20 +106,7 @@
       {key:"age",name:"年龄",values:Object.keys(ageRanges)},
       {key:"persona",name:"人设",values:["御姐","弟弟","老实人","巨婴","白莲花","霸总","乖乖女"]}
     ];
-    const people = [
-      {id:1,title:"温婉的年轻建筑师",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉","干练"],persona:["御姐","乖乖女"],age:"25岁",hair:"#281c1c",bg:"#c7d9cb",shirt:"#8d695b",style:2,desc:"柔和的神情与利落的职业装，适合温柔但有主见的都市角色。",usage:"可作为角色气质和造型方向参考；制作前仍需按剧本地区校准服饰与场景。"},
-      {id:2,title:"沉静的乡村教师",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉"],persona:["老实人","乖乖女"],age:"25岁",hair:"#312523",bg:"#e4d2b4",shirt:"#617b74",style:1,desc:"朴素、亲和的视觉设定，适合日常生活与家庭关系题材。",usage:"适合寻找自然妆发和亲和表情的参考。"},
-      {id:3,title:"温柔的青年医生",skin:"中深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["温婉","干练","冷静"],persona:["老实人"],age:"25岁",hair:"#251f24",bg:"#b8cfcd",shirt:"#d9e7e1",style:3,desc:"干净的造型与平静神态，适合医疗或都市情感剧情。",usage:"职业造型应再核对当地医疗场景的服装和道具。"},
-      {id:4,title:"果断的商业继承人",skin:"中",background:["拉丁美洲"],gender:"女",socialClass:"富人",vibe:["干练","凌厉","霸道"],persona:["御姐","霸总"],age:"30岁",hair:"#201c1e",bg:"#c9c7d9",shirt:"#29394d",style:1,desc:"利落的深色造型，适合家族企业与权力对峙场景。",usage:"可参考轮廓与气场，避免把单一造型当作地区标准。"},
-      {id:5,title:"明朗的大学生",skin:"浅中",background:["欧洲"],gender:"女",socialClass:"大众",vibe:["活泼"],persona:["乖乖女"],age:"20岁",hair:"#6a4431",bg:"#e8d6b9",shirt:"#be7855",style:2,desc:"轻松的日常感，适合校园和朋友群像。",usage:"按具体城市与季节调整服装。"},
-      {id:6,title:"克制的年轻律师",skin:"中深",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["干练","冷静"],persona:["老实人"],age:"30岁",hair:"#252020",bg:"#ccd5d4",shirt:"#3a4e5b",style:0,desc:"正式而克制的形象，适合法律与财产冲突情节。",usage:"可作为衣着氛围参考；法律细节另行查证。"},
-      {id:7,title:"神秘的家族成员",skin:"深",background:["拉丁美洲"],gender:"女",socialClass:"富人",vibe:["冷静","凌厉"],persona:["御姐"],age:"30岁",hair:"#1b1c22",bg:"#b7c4bd",shirt:"#6f4550",style:3,desc:"收敛的表情和强轮廓，适合悬疑反转。",usage:"用光线和服装塑造悬念，避免把肤色与反派身份关联。"},
-      {id:8,title:"热情的咖啡店主",skin:"中",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["活泼"],persona:["弟弟","老实人"],age:"25岁",hair:"#34251e",bg:"#e0cead",shirt:"#5c786a",style:0,desc:"开放、自然的表情，适合生活化配角。",usage:"可参考日常造型和情绪，不据此推断职业刻板印象。"},
-      {id:9,title:"端庄的家族长辈",skin:"浅",background:["欧洲"],gender:"女",socialClass:"大众",vibe:["温婉","慈祥"],persona:[],age:"40岁",hair:"#55413c",bg:"#d6d9d1",shirt:"#7d6573",style:1,desc:"稳重而亲切的长辈形象。",usage:"适合初步定调，细节按人物阶层重做。"},
-      {id:10,title:"独立的新闻记者",skin:"深",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["干练","活泼"],persona:["御姐"],age:"25岁",hair:"#211b1b",bg:"#d6c8a9",shirt:"#af6c56",style:3,desc:"具有行动感的职业设定。",usage:"可以参考功能性衣着和自然状态。"},
-      {id:11,title:"沉稳的父亲",skin:"中深",background:["拉丁美洲"],gender:"男",socialClass:"大众",vibe:["温婉","慈祥"],persona:["老实人"],age:"40岁",hair:"#27211f",bg:"#c8d1bd",shirt:"#48636b",style:0,desc:"安静、可靠的家庭角色参考。",usage:"通过表演和场景体现人物关系。"},
-      {id:12,title:"都市新锐设计师",skin:"中",background:["拉丁美洲"],gender:"女",socialClass:"大众",vibe:["活泼","干练","明艳"],persona:["御姐","白莲花"],age:"25岁",hair:"#3b292a",bg:"#c5d6cf",shirt:"#d38566",style:2,desc:"鲜明但不夸张的都市造型。",usage:"服饰细节需按城市与角色收入校准；人设标签是编剧设定，不表示图片中人物的性格。"}
-    ];
+    const people = [];
     const chosen = Object.fromEntries(groups.map(g=>[g.key,new Set()]));
     const openBranches = new Set();
     const openGroups = new Set();
