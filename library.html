@@ -133,7 +133,7 @@
 
     const TREES = {
       background: {"欧洲":["南欧／地中海","北西欧","中东欧"],"拉丁美洲":["欧裔","原住民／混合背景","非裔"],"亚洲":["东亚","东南亚","南亚","西亚","其他"],"非洲":["北非","撒哈拉以南非洲"],"北美":["美国／加拿大"],"大洋洲":["澳大利亚／新西兰"]},
-      vibe: {"亲和":["温婉","活泼","慈祥"],"理性":["干练","冷静"],"张力":["凌厉","霸道","明艳"]},
+      gender: {"女":["甜美娇俏","古典端庄","知性干练","酷飒中性","明艳魅惑","清冷文艺"],"男":["阳光少年","端正正气","精英干练","英气俊朗","浓颜霸气","清冷禁欲"]},
       ageRanges: {"儿童":"6–12岁","年少":"13–17岁","成年":"18–39岁","中年":"40–59岁","老年":"60岁以上"},
       region: {"欧洲":["泛欧洲","西班牙"],"拉丁美洲":["泛拉美","墨西哥"]},
       scene: {"空间场景":["低收入区","平民区","中产区","富裕区","商业区","市集"],"地域配乐":["拉美传统民俗音乐","拉丁都市流行音乐"],"环境音效":["城市街道环境音","乡村/自然环境音","家庭室内环境音"]}
@@ -148,33 +148,38 @@
         groups:[
           {key:"skin",name:"肤色",values:["浅","浅中","中","中深","深"],multi:false},
           {key:"background",name:"人物背景",values:flat(TREES.background),multi:true},
-          {key:"gender",name:"角色性别",values:["女","男"],multi:false},
+          {key:"gender",name:"性别·气质",values:flat(TREES.gender),multi:true},
           {key:"socialClass",name:"阶级",values:["富人","大众"],multi:false},
-          {key:"vibe",name:"气质",values:flat(TREES.vibe),multi:true},
-          {key:"age",name:"年龄",values:Object.keys(TREES.ageRanges),multi:false},
-          {key:"persona",name:"人设",values:["御姐","弟弟","老实人","巨婴","白莲花","霸总","乖乖女"],multi:true}
+          {key:"age",name:"年龄",values:Object.keys(TREES.ageRanges),multi:false}
         ],
-        defaultTags(){return {skin:"中深",background:[],gender:"女",socialClass:"大众",vibe:[],age:"成年",persona:[]}},
-        expand(k,v){if(k==="background"&&TREES.background[v])return [...TREES.background[v],v];if(k==="vibe"&&TREES.vibe[v])return [...TREES.vibe[v],v];if(k==="age")return [];return [v]},
-        required(t){return !!(t.skin&&t.gender&&t.socialClass&&t.age)},
-        requiredText:"请至少选好肤色、性别、阶级和年龄。",
+        defaultTags(){return {skin:"中深",background:[],gender:["女"],socialClass:"大众",age:"成年"}},
+        expand(k,v){
+          if(k==="background"&&TREES.background[v])return [...TREES.background[v],v];
+          if(k==="gender"){
+            if(TREES.gender[v])return [v];
+            const p=Object.keys(TREES.gender).find(k=>TREES.gender[k].includes(v));
+            return p?[p,v]:[v];
+          }
+          if(k==="age")return [];return [v];
+        },
+        required(t){return !!(t.skin&&t.gender&&t.gender.length&&t.socialClass&&t.age)},
+        requiredText:"请至少选好肤色、性别气质、阶级和年龄。",
         toRecord(d){
           const background=d.tags.background.flatMap(v=>this.expand("background",v));
-          const vibe=d.tags.vibe.flatMap(v=>this.expand("vibe",v));
+          const gender=d.tags.gender.flatMap(v=>this.expand("gender",v));
           return {
             title:d.name||"未命名",img:d.img,ingested:true,
-            tags:[d.tags.skin+"肤色",...background,d.tags.gender,d.tags.socialClass,...vibe,AGE_VALUE[d.tags.age],...d.tags.persona].filter(Boolean),
-            skin:d.tags.skin,background:[...new Set(background)],gender:d.tags.gender,
-            socialClass:d.tags.socialClass,vibe:[...new Set(vibe)],persona:d.tags.persona.slice(),
+            tags:[d.tags.skin+"肤色",...background,...gender,d.tags.socialClass,AGE_VALUE[d.tags.age]].filter(Boolean),
+            skin:d.tags.skin,background:[...new Set(background)],gender:[...new Set(gender)],
+            socialClass:d.tags.socialClass,
             age:AGE_VALUE[d.tags.age]||"28岁",hair:"#2a2220",bg:"#dfe6e9",shirt:"#5c6f7a",style:0,
             desc:"本机上传的选角参考图。",usage:d.usage||"未填写创作使用提示。"
           };
         },
         fromRecord(rec){return {
           skin:rec.skin||"中深",background:intersect(this.groups[1].values,rec.background),
-          gender:rec.gender||"女",socialClass:rec.socialClass||"大众",
-          vibe:intersect(this.groups[4].values,rec.vibe),age:AGE_KEY[rec.age]||"成年",
-          persona:intersect(this.groups[6].values,rec.persona)
+          gender:intersect(flat(TREES.gender),Array.isArray(rec.gender)?rec.gender:(rec.gender?[rec.gender]:[])),
+          socialClass:rec.socialClass||"大众",age:AGE_KEY[rec.age]||"成年"
         }},
         groupValues(rec,g){
           if(g.key==="skin")return rec.skin?[rec.skin]:[];
