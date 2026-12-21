@@ -30,7 +30,7 @@
       <div class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="navigationRail" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb"><a href="overview.html" class="crumb-link">总览</a><span class="crumb-separator">/</span><b>人设图库</b></span><button class="ingest-open" id="ingestOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>上传入库<span class="ingest-badge" id="ingestCount" hidden>0</span></button></div>
       <div class="content">
         <h1>选角资料室<span class="title-mark">.</span></h1>
-        <p class="lead">从人物背景、肤色、气质与人设出发，找到下一张适合角色的脸。</p>
+        <p class="lead">从人物背景、肤色与性别气质出发，找到下一张适合角色的脸。</p>
         <div class="layout">
           <details class="filters" id="filtersPanel">
             <summary><span class="filter-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span class="filter-trigger-label">筛选标签</span><span class="summary-note" id="filterSummary">展开选择</span><span class="compact-filter-count" id="compactFilterCount" hidden></span></summary>
@@ -87,7 +87,7 @@
     </div>
   </dialog>
   <script>
-    const vibeTree = {"亲和":["温婉","活泼","慈祥"],"理性":["干练","冷静"],"张力":["凌厉","霸道","明艳"]};
+    const genderTree = {"女":["甜美娇俏","古典端庄","知性干练","酷飒中性","明艳魅惑","清冷文艺"],"男":["阳光少年","端正正气","精英干练","英气俊朗","浓颜霸气","清冷禁欲"]};
     const backgroundTree = {
       "欧洲":["南欧／地中海","北西欧","中东欧"],
       "拉丁美洲":["欧裔","原住民／混合背景","非裔"],
@@ -100,11 +100,9 @@
     const groups = [
       {key:"skin",name:"肤色",values:["浅","浅中","中","中深","深"]},
       {key:"background",name:"人物背景",values:Object.entries(backgroundTree).flatMap(([parent,children])=>[parent,...children])},
-      {key:"gender",name:"角色性别",values:["女","男"]},
+      {key:"gender",name:"性别·气质",values:Object.entries(genderTree).flatMap(([parent,children])=>[parent,...children])},
       {key:"socialClass",name:"阶级",values:["富人","大众"]},
-      {key:"vibe",name:"气质",values:Object.entries(vibeTree).flatMap(([parent,children])=>[parent,...children])},
-      {key:"age",name:"年龄",values:Object.keys(ageRanges)},
-      {key:"persona",name:"人设",values:["御姐","弟弟","老实人","巨婴","白莲花","霸总","乖乖女"]}
+      {key:"age",name:"年龄",values:Object.keys(ageRanges)}
     ];
     const people = [];
     const chosen = Object.fromEntries(groups.map(g=>[g.key,new Set()]));
@@ -141,7 +139,10 @@
         return parent?[parent,tag]:[tag];
       }))];
     }
-    function allTags(p) {return [p.skin+"肤色",...backgroundTags(p),p.gender,p.socialClass,...p.vibe,ageBucket(p.age),...p.persona].filter(Boolean)}
+    function allTags(p) {
+      const g=Array.isArray(p.gender)?p.gender:(p.gender?[p.gender]:[]);
+      return [p.skin+"肤色",...backgroundTags(p),...g,p.socialClass,ageBucket(p.age)].filter(Boolean);
+    }
     function selected(g,v) {return chosen[g].has(v)}
     function invalidateResults() {visibleLimit=PAGE_SIZE}
     function hideIfNoCriteria() {
@@ -182,11 +183,11 @@
     }
     function toggle(g,v) {
       const adding=!selected(g,v);
-      const tree=g==="background"?backgroundTree:g==="vibe"?vibeTree:null;
+      const tree=g==="background"?backgroundTree:g==="gender"?genderTree:null;
       const shouldExpand=!!tree?.[v]&&!openBranches.has(g+":"+v);
       if(!adding) chosen[g].delete(v);
       else {
-        if(g==="vibe"||g==="background") {
+        if(g==="gender"||g==="background") {
           if(tree[v]) tree[v].forEach(child=>chosen[g].delete(child));
           else Object.entries(tree).forEach(([parent,children])=>{if(children.includes(v)) chosen[g].delete(parent)});
         }
@@ -216,7 +217,7 @@
       const scrollArea=$("filterGroups"),scrollPosition=scrollArea.scrollTop;
       if(!scrollArea.children.length) {
       scrollArea.innerHTML=groups.map(g=>{
-        const tree=g.key==="vibe"?vibeTree:g.key==="background"?backgroundTree:null;
+        const tree=g.key==="gender"?genderTree:g.key==="background"?backgroundTree:null;
         const options=tree?'<div class="vibe-branches">'+Object.entries(tree).map(([parent,children])=>{
           const expanded=openBranches.has(g.key+":"+parent);
           const count=children.filter(v=>selected(g.key,v)).length;
@@ -253,7 +254,7 @@
       });
       scrollArea.querySelectorAll(".option").forEach(el=>{
         const key=el.dataset.group,value=el.dataset.value,active=selected(key,value);
-        const tree=key==="background"?backgroundTree:key==="vibe"?vibeTree:null;
+        const tree=key==="background"?backgroundTree:key==="gender"?genderTree:null;
         const count=el.classList.contains("parent-option")?(tree?.[value]||[]).filter(v=>selected(key,v)).length:0;
         const inherited=count>0&&!active;
         el.classList.toggle("selected",active);
@@ -269,7 +270,7 @@
         el.setAttribute("aria-expanded",String(expanded));
         el.setAttribute("aria-label",(expanded?"收起":"展开")+value+"二级标签");
         el.querySelector(".branch-action").textContent=expanded?"收起":"展开";
-        const branch=el.closest(".vibe-branch"),tree=key==="background"?backgroundTree:vibeTree;
+        const branch=el.closest(".vibe-branch"),tree=key==="background"?backgroundTree:genderTree;
         branch.classList.toggle("has-selection",tree[value].some(v=>selected(key,v)));
         syncDisclosure(branch.querySelector(".vibe-children"),expanded);
       });
@@ -280,9 +281,12 @@
       document.querySelectorAll(".token").forEach(el=>el.onclick=()=>toggle(el.dataset.group,el.dataset.value));
     }
     function valueMatches(p,key,v) {
-      return key==="background"?p.background.some(tag=>tag===v||(backgroundTree[v]||[]).includes(tag)):
-        key==="vibe"?(vibeTree[v]?vibeTree[v].some(child=>p.vibe.includes(child)):p.vibe.includes(v)):
-        key==="persona"?p.persona.includes(v):key==="age"?ageBucket(p.age)===v:p[key]===v;
+      if(key==="background")return p.background.some(tag=>tag===v||(backgroundTree[v]||[]).includes(tag));
+      if(key==="gender"){
+        const g=Array.isArray(p.gender)?p.gender:(p.gender?[p.gender]:[]);
+        return genderTree[v]?genderTree[v].some(child=>g.includes(child)):g.includes(v);
+      }
+      return key==="age"?ageBucket(p.age)===v:p[key]===v;
     }
     function matchingTags(p) {
       return groups.flatMap(g=>[...chosen[g.key]].filter(v=>valueMatches(p,g.key,v)).map(v=>g.key==="skin"?v+"肤色":v));
@@ -384,11 +388,9 @@
     const TAG_GROUPS=[
       {key:"skin",name:"肤色",values:groups.find(g=>g.key==="skin").values,multi:false},
       {key:"background",name:"人物背景",values:groups.find(g=>g.key==="background").values,multi:true},
-      {key:"gender",name:"角色性别",values:["女","男"],multi:false},
+      {key:"gender",name:"性别·气质",values:groups.find(g=>g.key==="gender").values,multi:true},
       {key:"socialClass",name:"阶级",values:["富人","大众"],multi:false},
-      {key:"vibe",name:"气质",values:groups.find(g=>g.key==="vibe").values,multi:true},
-      {key:"age",name:"年龄",values:Object.keys(ageRanges),multi:false},
-      {key:"persona",name:"人设",values:groups.find(g=>g.key==="persona").values,multi:true}
+      {key:"age",name:"年龄",values:Object.keys(ageRanges),multi:false}
     ];
     let drafts=[];
     let ingested=loadIngested();
@@ -405,7 +407,11 @@
     }
     function expandTags(key,value){
       if(key==="background"&&backgroundTree[value])return [...backgroundTree[value],value];
-      if(key==="vibe"&&vibeTree[value])return [...vibeTree[value],value];
+      if(key==="gender"){
+        if(genderTree[value])return [value];
+        const p=Object.keys(genderTree).find(k=>genderTree[k].includes(value));
+        return p?[p,value]:[value];
+      }
       if(key==="age")return [];
       return [value];
     }
@@ -429,7 +435,7 @@
       badge.textContent=n;badge.hidden=!n;
     }
     function defaultTags(){
-      const t={skin:"中深",background:[],gender:"女",socialClass:"大众",vibe:[],age:"成年",persona:[]};
+      const t={skin:"中深",background:[],gender:["女"],socialClass:"大众",age:"成年"};
       return t;
     }
     function compressImage(file,maxSide,quality){
@@ -530,22 +536,21 @@
       if(!drafts.length){setIngestStatus("没有待入库的图片。",true);return}
       let added=0;
       for(const d of drafts){
-        if(!d.tags.skin||!d.tags.gender||!d.tags.socialClass||!d.tags.age){continue}
+        if(!d.tags.skin||!(Array.isArray(d.tags.gender)&&d.tags.gender.length)||!d.tags.socialClass||!d.tags.age){continue}
         const background=d.tags.background.flatMap(v=>expandTags("background",v));
-        const vibe=d.tags.vibe.flatMap(v=>expandTags("vibe",v));
-        const persona=d.tags.persona.slice();
-        const allTags=[d.tags.skin+"肤色",...background,d.tags.gender,d.tags.socialClass,...vibe,AGE_VALUE[d.tags.age],...persona].filter(Boolean);
+        const gender=[...new Set(d.tags.gender.flatMap(v=>expandTags("gender",v)))];
+        const allTags=[d.tags.skin+"肤色",...background,...gender,d.tags.socialClass,AGE_VALUE[d.tags.age]].filter(Boolean);
         ingested.push({
           title:d.name||"未命名",img:d.img,ingested:true,tags:allTags,
-          skin:d.tags.skin,background:[...new Set(background)],gender:d.tags.gender,
-          socialClass:d.tags.socialClass,vibe:[...new Set(vibe)],persona:persona,
+          skin:d.tags.skin,background:[...new Set(background)],gender:gender,
+          socialClass:d.tags.socialClass,
           age:AGE_VALUE[d.tags.age]||"28岁",
           hair:"#2a2220",bg:"#dfe6e9",shirt:"#5c6f7a",style:0,
           desc:"本机上传的选角参考图。",usage:d.usage||"未填写创作使用提示。"
         });
         added++;
       }
-      if(!added){setIngestStatus("请至少为一张图片选好肤色、性别、阶级和年龄。",true);return}
+      if(!added){setIngestStatus("请至少为一张图片选好肤色、性别气质、阶级和年龄。",true);return}
       if(!persistIngested()){ingested.splice(ingested.length-added,added);return}
       applyIngestedToPeople();
       drafts=[];renderIngestList();invalidateResults();render();
